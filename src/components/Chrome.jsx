@@ -93,22 +93,6 @@ export function Footer() {
       </div>
       <div className="foot-bot">
         <span>{t('footer.copyright')}</span>
-        <nav className="foot-policy-links" aria-label="Documenti legali">
-          <a
-            href="https://www.iubenda.com/privacy-policy/97256658"
-            className="iubenda-white iubenda-noiframe iubenda-embed foot-policy-link"
-            title="Privacy Policy"
-          >
-            Privacy Policy
-          </a>
-          <a
-            href="https://www.iubenda.com/privacy-policy/97256658/cookie-policy"
-            className="iubenda-white iubenda-noiframe iubenda-embed foot-policy-link"
-            title="Cookie Policy"
-          >
-            Cookie Policy
-          </a>
-        </nav>
       </div>
     </footer>
   );
