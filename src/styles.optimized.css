@@ -3359,7 +3359,7 @@ p strong {
     stroke-linejoin: round;
   }
 
-  .ecosystem-arrow:hover:not(:disabled) {
+  .ecosystem-arrow:hover {
     background: #fff;
     box-shadow: 0 15px 38px rgba(5, 44, 67, .22);
     transform: scale(1.07);
@@ -3370,8 +3370,4 @@ p strong {
     outline-offset: 4px;
   }
 
-  .ecosystem-arrow:disabled {
-    opacity: .28;
-    cursor: default;
-  }
 }
