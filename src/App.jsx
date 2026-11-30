@@ -13,6 +13,7 @@ import Video from './components/Video.jsx';
 import Faq from './components/Faq.jsx';
 import Prelaunch from './components/Prelaunch.jsx';
 import NarrativeEnergy from './components/NarrativeEnergy.jsx';
+import CookieConsent from './components/CookieConsent.jsx';
 import { Nav, Progress, Footer } from './components/Chrome.jsx';
 import { useLanguage } from './i18n.jsx';
 
@@ -152,6 +153,7 @@ export default function App() {
         <Prelaunch />
       </main>
       <Footer />
+      <CookieConsent />
     </>
   );
 }
