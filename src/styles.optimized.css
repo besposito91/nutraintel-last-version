@@ -3312,3 +3312,66 @@ p strong {
   .cookie-toggle,
   .cookie-toggle::after { transition-duration: 1ms; }
 }
+
+/* Frecce dell'Ecosistema: visibili e interattive esclusivamente su desktop. */
+.ecosystem-desktop-controls {
+  display: none;
+}
+
+@media (min-width: 721px) {
+  .ecosystem-desktop-controls {
+    position: absolute;
+    z-index: 12;
+    top: 50%;
+    right: clamp(20px, 3.2vw, 62px);
+    left: clamp(20px, 3.2vw, 62px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  .ecosystem-arrow {
+    width: clamp(48px, 3.7vw, 60px);
+    height: clamp(48px, 3.7vw, 60px);
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(5, 44, 67, .2);
+    border-radius: 50%;
+    background: rgba(246, 252, 252, .88);
+    color: #052c43;
+    box-shadow: 0 12px 32px rgba(5, 44, 67, .16);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+  }
+
+  .ecosystem-arrow svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ecosystem-arrow:hover:not(:disabled) {
+    background: #fff;
+    box-shadow: 0 15px 38px rgba(5, 44, 67, .22);
+    transform: scale(1.07);
+  }
+
+  .ecosystem-arrow:focus-visible {
+    outline: 3px solid rgba(19, 177, 171, .42);
+    outline-offset: 4px;
+  }
+
+  .ecosystem-arrow:disabled {
+    opacity: .28;
+    cursor: default;
+  }
+}

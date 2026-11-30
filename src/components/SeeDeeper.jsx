@@ -71,11 +71,21 @@ export default function SeeDeeper() {
     return () => ctx.revert();
   }, [stages.length]);
 
-  /* NAVIGAZIONE CON FRECCE — conservata per un eventuale ripristino.
   const goToStep = (nextStep) => {
-    setStep((nextStep + stages.length) % stages.length);
+    const section = ref.current;
+    if (!section || window.matchMedia('(max-width: 720px)').matches) return;
+
+    const targetStep = Math.min(stages.length - 1, Math.max(0, nextStep));
+    const rect = section.getBoundingClientRect();
+    const sectionTop = window.scrollY + rect.top;
+    const scrollRange = Math.max(1, section.offsetHeight - window.innerHeight);
+    const target = sectionTop + scrollRange * ((targetStep + .5) / stages.length);
+
+    setStep(targetStep);
+    window.dispatchEvent(new CustomEvent('nutraintel:scroll-to', {
+      detail: { target },
+    }));
   };
-  */
 
   return (
     <section className="solution-triangle-section" id="ecosistema" ref={ref} aria-labelledby="solution-title" data-section="2">
@@ -110,27 +120,31 @@ export default function SeeDeeper() {
             ))}
           </div>
         </div>
-        {/* NAVIGAZIONE CON FRECCE — nascosta durante il test infinite scroll.
-        <nav className="solution-controls" aria-label="Navigazione ecosistema">
-  <button
-    type="button"
-    className="solution-arrow solution-arrow-prev"
-    onClick={() => goToStep(step - 1)}
-    aria-label="Precedente"
-  >
-    <span aria-hidden="true">‹</span>
-  </button>
+        <nav className="ecosystem-desktop-controls" aria-label="Navigazione ecosistema">
+          <button
+            type="button"
+            className="ecosystem-arrow ecosystem-arrow-prev"
+            onClick={() => goToStep(step - 1)}
+            aria-label="Slide precedente dell'ecosistema"
+            disabled={step === 0}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14.5 5 7.5 12l7 7" />
+            </svg>
+          </button>
 
-  <button
-    type="button"
-    className="solution-arrow solution-arrow-next"
-    onClick={() => goToStep(step + 1)}
-    aria-label="Successivo"
-  >
-    <span aria-hidden="true">›</span>
-  </button>
-</nav>
-        */}
+          <button
+            type="button"
+            className="ecosystem-arrow ecosystem-arrow-next"
+            onClick={() => goToStep(step + 1)}
+            aria-label="Slide successiva dell'ecosistema"
+            disabled={step === stages.length - 1}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9.5 5 7 7-7 7" />
+            </svg>
+          </button>
+        </nav>
         <div className="solution-progress" aria-hidden="true">{stages.map((item, index) => <i key={item.n} className={index === step ? 'on' : ''} />)}</div>
       </div>
     </section>
