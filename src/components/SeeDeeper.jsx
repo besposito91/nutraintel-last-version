@@ -75,7 +75,7 @@ export default function SeeDeeper() {
     const section = ref.current;
     if (!section || window.matchMedia('(max-width: 720px)').matches) return;
 
-    const targetStep = (nextStep + stages.length) % stages.length;
+    const targetStep = Math.min(stages.length - 1, Math.max(0, nextStep));
     const rect = section.getBoundingClientRect();
     const sectionTop = window.scrollY + rect.top;
     const scrollRange = Math.max(1, section.offsetHeight - window.innerHeight);
@@ -126,6 +126,7 @@ export default function SeeDeeper() {
             className="ecosystem-arrow ecosystem-arrow-prev"
             onClick={() => goToStep(step - 1)}
             aria-label="Slide precedente dell'ecosistema"
+            disabled={step === 0}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M14.5 5 7.5 12l7 7" />
@@ -137,6 +138,7 @@ export default function SeeDeeper() {
             className="ecosystem-arrow ecosystem-arrow-next"
             onClick={() => goToStep(step + 1)}
             aria-label="Slide successiva dell'ecosistema"
+            disabled={step === stages.length - 1}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="m9.5 5 7 7-7 7" />
