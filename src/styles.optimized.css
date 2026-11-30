@@ -19,17 +19,13 @@
 .human-cutout img{position:absolute;inset:0;width:130%;height:130%;object-fit:contain;object-position:center bottom}.human-photo{z-index:1;filter:none;object-fit:cover;transform: scale(1.2);}
 .usecases-sticky{padding:3.2vh var(--pad) 26px}.usecases-head{height:24vh}.usecases-head h2{max-width:1060px;font-weight:285}.usecases-head p{max-width:none !important;margin-top:14px;line-height:1.4;color:#1f455c}.usecases-stage{height:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,88px)}
 .uc-actor-panel{position:relative;min-width:0;overflow:visible}.usecases-progress{z-index:8}
-@keyframes usecase-slide-in{from{opacity:0;transform:translate3d(7vw,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @media(max-width:1100px){.usecases-head{height:22vh}.usecases-scene{height:calc(100% - 27vh)}.usecases-stage{gap:22px}}
 
 /* Final continuity pass */
 
 .solution-orbit>svg{transform-box:fill-box;transform-origin:center}
 .solution-orbit::after{transform-origin:center;animation:solution-orbit-glow 9s ease-in-out infinite alternate}
-@keyframes solution-orbit-drift{0%{transform:translate3d(-.45%,.35%,0) scaleX(.995)}50%{transform:translate3d(.35%,-.25%,0) scaleX(1.008)}100%{transform:translate3d(.5%,.3%,0) scaleX(.998)}}
-@keyframes solution-orbit-glow{0%{opacity:.55;transform:scale(.998)}100%{opacity:1;transform:scale(1.006)}}
 
-.uc-actor-panel.is-waiting{opacity:0;transform:translate3d(5vw,0,0);pointer-events:none}
 .uc-actor-panel.is-visible{animation:actor-sequence-in .72s var(--ease) both}
 .uc-actor-panel.side-left.is-visible{transform-origin:left center}
 .uc-actor-panel.side-right.is-visible{transform-origin:right center}
@@ -161,7 +157,6 @@ html[lang="de"] .nav-cta .btn{padding-inline:14px;font-size:9px}
 
 .solution-orbit>svg{animation:solution-orbit-drift 6.4s ease-in-out infinite alternate}
 .solution-orbit>svg ellipse{animation:solution-orbit-flow 5.5s linear infinite}
-.solution-orbit::aft  er{animation:solution-orbit-glow 6.4s ease-in-out infinite alternate}
 @keyframes solution-orbit-drift{0%{transform:translate3d(-1.8%,1.1%,0) rotate(-1.1deg) scaleX(.978)}50%{transform:translate3d(1.2%,-1.2%,0) rotate(.8deg) scaleX(1.025)}100%{transform:translate3d(2%,-.2%,0) rotate(1.3deg) scaleX(.99)}}
 @keyframes solution-orbit-flow{to{stroke-dashoffset:-18}}
 @keyframes solution-orbit-glow{0%{opacity:.42;transform:translate3d(-1%,.6%,0) scale(.985)}100%{opacity:1;transform:translate3d(1.2%,-.8%,0) scale(1.022)}}
@@ -493,7 +488,6 @@ main{position:relative;background:
   .usecases-stage{display:flex; flex-direction:column; row-gap: 14vhS;}
   .usecase-composite-panel{padding-bottom:28px}
   .usecase-composite{width:92%;height:84%;max-width:min(90vw,430px);max-height:84%;transform:translateY(-10%);justify-self:center!important}
-  .usecase-composite-panel.is-waiting{transform:translate3d(0,4vh,0)}
 }
 
 /* Product-mark intro: the relationship starts as a logo, then releases its two actors. */
@@ -709,18 +703,11 @@ main{position:relative;background:
     transform: translate3d(0, 0, 0);
   }
 
-  .uc-actor-panel.is-waiting {
-    opacity: 0;
-    transform: translate3d(5vw, 0, 0);
-  }
 
   .uc-actor-panel.side-right.is-visible {
     animation: usecase-right-image-in 1.05s var(--ease) both;
   }
 
-  .uc-actor-panel.side-right.is-waiting {
-    animation: usecase-right-image-out 1.05s var(--ease) both;
-  }
 }
 
 @keyframes usecase-right-image-in {
@@ -731,17 +718,6 @@ main{position:relative;background:
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes usecase-right-image-out {
-  from {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translate3d(5vw, 0, 0) scale(.985);
   }
 }
 
@@ -2189,8 +2165,7 @@ p strong {
 
 /* Le due immagini di ogni use case entrano come un unico gruppo. */
 @media (min-width: 721px) {
-  .uc-actor-panel.side-right.is-visible,
-  .uc-actor-panel.side-right.is-waiting {
+  .uc-actor-panel.side-right.is-visible {
     animation: none;
   }
 }

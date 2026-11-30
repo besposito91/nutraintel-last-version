@@ -31,7 +31,10 @@ export default function NarrativeEnergy() {
     // Keep the established desktop choreography untouched. The lighter,
     // finger-locked renderer is used only by the actual mobile layout.
     const compactMotion = matchMedia('(max-width: 720px)').matches;
-    const logoSize = () => logo.getBoundingClientRect().width;
+    // The rendered width includes GSAP's current scale. After a long reverse
+    // scroll the logo may still be scaled when the opening heads are measured.
+    // Use its layout width so both heads return to the same position every time.
+    const logoSize = () => logo.offsetWidth;
     const mobileStemTop = -.188;
     const mobileHeadGap = 8;
     const mobileHeadY = (particle, scale, size = logoSize()) => (
