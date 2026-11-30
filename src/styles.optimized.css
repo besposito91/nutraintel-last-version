@@ -3142,53 +3142,46 @@ p strong {
   }
 }
 
-/* Footer legale generato da iubenda: mantiene link e branding richiesti, ma
-   si integra visivamente con il footer della landing. */
-.foot + #iub-legal-footer,
-#iub-legal-footer {
-  border-top: 1px solid rgba(255, 255, 255, .2) !important;
-  background: rgba(5, 44, 67, .18) !important;
-  color: rgba(240, 249, 251, .82) !important;
+/* Iubenda resta il gestore del consenso, ma i suoi richiami automatici non
+   occupano il footer: l'utente usa i link legali e il comando preferenze qui sotto. */
+#iub-legal-footer,
+.iub__us-widget,
+.iubenda-tp-btn[data-tp-float] {
+  display: none !important;
 }
 
-#iub-legal-footer .iub-legal-footer-inner {
-  min-height: 0 !important;
-  padding: 10px var(--pad) !important;
-  gap: 10px !important;
+.foot-policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px 18px;
 }
 
-#iub-legal-footer .iub-legal-footer-container {
-  gap: 14px !important;
+.foot-policy-links a,
+.foot-policy-link {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(240, 249, 251, .35);
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
-#iub-legal-footer .iub-legal-footer-product a,
-#iub-legal-footer .iub-legal-footer-product a[role='button'],
-#iub-legal-footer .iub-legal-footer-by {
-  color: rgba(240, 249, 251, .82) !important;
-  font-size: 10px !important;
-  line-height: 1.2 !important;
-}
-
-#iub-legal-footer .iub-legal-footer-logo svg {
-  width: auto !important;
-  height: 16px !important;
-}
-
-#iub-legal-footer .iub-legal-footer-logo svg g,
-#iub-legal-footer .iub-legal-footer-logo svg path {
-  fill: rgba(240, 249, 251, .82) !important;
+.foot-policy-links a:hover,
+.foot-policy-link:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
 }
 
 @media (max-width: 720px) {
-  #iub-legal-footer .iub-legal-footer-inner,
-  #iub-legal-footer .iub-legal-footer-container {
-    flex-direction: row !important;
-    justify-content: center !important;
-    gap: 8px 12px !important;
-  }
-
-  #iub-legal-footer .iub-legal-footer-inner {
-    padding-block: 9px max(9px, env(safe-area-inset-bottom)) !important;
+  .foot-policy-links {
+    justify-content: flex-start;
   }
 }
 

@@ -8,7 +8,21 @@
         gdprAppliesGlobally: true,
         countryDetection: false,
         consentOnContinuedBrowsing: false,
-        startOnDomReady: true
+        startOnDomReady: true,
+        enableUspr: false,
+        floatingPreferencesButtonDisplay: false,
+        callback: {
+          onActivationDone: function () {
+            window.setTimeout(function () {
+              try {
+                var api = window._iub && window._iub.cs && window._iub.cs.api;
+                if (api && !api.getPreferenceId()) api.showBanner();
+              } catch (error) {
+                console.warn('Impossibile mostrare il banner Iubenda.', error);
+              }
+            }, 120);
+          }
+        }
       };
     </script>
     <script type="text/javascript" src="https://embeds.iubenda.com/widgets/7e21bce2-5e0e-404d-b422-a555604a1d20.js"></script>
