@@ -404,15 +404,6 @@ export default function NarrativeEnergy() {
           end: 'top top',
           scrub: storyScrub,
           invalidateOnRefresh: true,
-          // When a fast reverse scroll crosses the whole Ecosystem hand-off
-          // in one frame, this timeline can be evaluated after the preceding
-          // split timeline because both animate the same fixed elements.
-          // Re-apply the absolute Sfida state at the boundary so the merged
-          // sphere can never remain painted over the separated particles.
-          onLeaveBack: () => {
-            const progress = splitTimeline.scrollTrigger?.progress ?? 0;
-            splitTimeline.invalidate().progress(progress, true);
-          },
         },
       });
 
@@ -518,11 +509,32 @@ export default function NarrativeEnergy() {
           }, 1.14);
       } else {
         solutionTimeline
-          .to(particles, { x: 0, y: 0, scale: .68, duration: .09, ease: 'power2.inOut' }, 0)
-          .to(core, { autoAlpha: 1, scale: .17, rotation: 160, duration: .07, ease: 'power2.out' }, .045)
-          .set(particles, { autoAlpha: 0, scale: .06 }, .075)
-          .to(core, { scale: ecosystemScale, autoAlpha: .16, rotation: 215, duration: .18, ease: 'power3.out' }, .08)
-          .to(core, { scale: ecosystemScale, autoAlpha: .14, rotation: 246, duration: .74, ease: 'none' }, .26);
+          // The start matches the last frame of the split exactly. Explicit
+          // endpoints keep a reverse render independent of the section that
+          // happened to paint the shared elements in the previous frame.
+          .fromTo(doctor, {
+            x: () => -Math.min(innerWidth * .32, 520), y: () => innerHeight * .28,
+            scale: .88, autoAlpha: 1,
+          }, {
+            x: 0, y: 0, scale: .68, autoAlpha: 1,
+            duration: .09, ease: 'power2.inOut', immediateRender: false,
+          }, 0)
+          .fromTo(patient, {
+            x: () => Math.min(innerWidth * .32, 520), y: () => innerHeight * .28,
+            scale: .88, autoAlpha: 1,
+          }, {
+            x: 0, y: 0, scale: .68, autoAlpha: 1,
+            duration: .09, ease: 'power2.inOut', immediateRender: false,
+          }, 0)
+          .to(particles, { autoAlpha: 0, scale: .1, duration: .05, ease: 'sine.inOut' }, .09)
+          .fromTo(core, {
+            autoAlpha: 0, scale: .08, rotation: 132,
+          }, {
+            autoAlpha: 1, scale: .17, rotation: 160,
+            duration: .09, ease: 'sine.inOut', immediateRender: false,
+          }, .14)
+          .to(core, { scale: ecosystemScale, autoAlpha: .16, rotation: 215, duration: .25, ease: 'power2.inOut' }, .23)
+          .to(core, { scale: ecosystemScale, autoAlpha: .14, rotation: 246, duration: .52, ease: 'none' }, .48);
       }
 
       const setX = gsap.quickSetter(core, 'x', 'px');
@@ -544,7 +556,10 @@ export default function NarrativeEnergy() {
 
       const placeUsecaseEntry = (progress) => {
         if (compactMotion) {
-          usecaseEntryTimeline.invalidate().progress(progress, true);
+          // This chapter is intentionally a steady, faint backdrop on mobile.
+          // Re-invalidating its tween during a reverse swipe could capture a
+          // shrinking scale from the previous chapter and enlarge it again.
+          setMobileIntermediateSphere();
           return;
         }
         const end = usecasePoint();
@@ -843,7 +858,11 @@ export default function NarrativeEnergy() {
        */
       const applyTimelineAtScroll = (timeline) => {
         const progress = timeline.scrollTrigger?.progress ?? 0;
-        timeline.invalidate().progress(progress, true);
+        // Re-render at the measured scroll position without invalidating the
+        // tweens. Invalidation on every reverse frame re-captured their start
+        // values from the preceding chapter and made the sphere change size
+        // before the actual merge/split animation.
+        timeline.progress(Math.max(0, progress - .000001), true).progress(progress, true);
       };
 
       const reconcileNarrativeState = () => {
@@ -905,17 +924,18 @@ export default function NarrativeEnergy() {
           gsap.set([logo, fracture], { autoAlpha: 0 });
           applyTimelineAtScroll(solutionTimeline);
           const mergeTime = solutionTimeline.time();
-          if (mergeTime <= (compactMotion ? .66 : .075)) gsap.set(core, { autoAlpha: 0 });
-          if (mergeTime >= (compactMotion ? .66 : .075)) gsap.set(particles, { autoAlpha: 0 });
+          // Match the actual hand-off in each timeline. The old desktop
+          // cutoff (.075) hid both the pair and the core until .14, producing
+          // a blank frame followed by an apparent jump on the way back.
+          const mergeHandoff = compactMotion ? .66 : .14;
+          if (mergeTime < mergeHandoff) gsap.set(core, { autoAlpha: 0 });
+          if (mergeTime >= mergeHandoff) gsap.set(particles, { autoAlpha: 0 });
           return;
         }
 
         const problemRect = problems.getBoundingClientRect();
         const problemProgress = splitTimeline.scrollTrigger?.progress ?? 0;
         if (problemProgress > 0 || problemRect.top < innerHeight) {
-          // Reset the later chapter first. Its timeline also owns the core and
-          // can otherwise leave the merged sphere behind the challenge cards.
-          solutionTimeline.progress(0, true);
           gsap.set(logo, { autoAlpha: 0 });
           applyTimelineAtScroll(splitTimeline);
           const splitTime = splitTimeline.time();
