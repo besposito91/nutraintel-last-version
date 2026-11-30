@@ -57,7 +57,7 @@ export default function useSlideGestureSnap(
       return { start, end, range, step, active };
     };
 
-    const scheduleUnlock = (delay = 650) => {
+    const scheduleUnlock = (delay = 1000) => {
       window.clearTimeout(unlockTimer);
       unlockTimer = window.setTimeout(() => {
         locked = false;
@@ -69,7 +69,9 @@ export default function useSlideGestureSnap(
       if (!state.active) return false;
 
       if (locked) {
-        scheduleUnlock(220);
+        // A trackpad emits a long tail of tiny wheel events. Restarting the
+        // timer for each one could keep the carousel locked indefinitely.
+        // The current gesture is consumed without extending its lock.
         return true;
       }
 

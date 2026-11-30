@@ -356,8 +356,8 @@ export default function NarrativeEnergy() {
           .fromTo(fracture, { autoAlpha: 0, scale: .36, rotation: -14 }, { autoAlpha: 1, scale: 1.08, rotation: 8, duration: .20, ease: 'power2.out', immediateRender: false }, .07)
           .to(core, { autoAlpha: 0, scale: .06, duration: .16, ease: 'power2.in' }, .13)
           .to(fracture, { autoAlpha: 0, scale: 1.72, rotation: 25, duration: .28, ease: 'power2.in' }, .24)
-          .fromTo(doctor, { x: 0, y: 0, scale: .08, autoAlpha: 0 }, { x: () => -innerWidth * .34, y: () => innerHeight * .23, scale: .76, autoAlpha: 1, duration: .66, ease: 'power1.out', immediateRender: false }, .17)
-          .fromTo(patient, { x: 0, y: 0, scale: .08, autoAlpha: 0 }, { x: () => innerWidth * .34, y: () => innerHeight * .25, scale: .76, autoAlpha: 1, duration: .66, ease: 'power1.out', immediateRender: false }, .17);
+          .fromTo(doctor, { x: 0, y: 0, scale: .08, autoAlpha: 0 }, { x: () => -innerWidth * .34, y: () => innerHeight * .23, scale: .76, autoAlpha: 1, duration: .54, ease: 'power1.out', immediateRender: false }, .29)
+          .fromTo(patient, { x: 0, y: 0, scale: .08, autoAlpha: 0 }, { x: () => innerWidth * .34, y: () => innerHeight * .25, scale: .76, autoAlpha: 1, duration: .54, ease: 'power1.out', immediateRender: false }, .29);
       } else {
         splitTimeline
           .to(core, { autoAlpha: 1, scale: .22, rotation: 132, duration: .05 }, 0)
@@ -365,8 +365,8 @@ export default function NarrativeEnergy() {
           .to(fracture, { autoAlpha: 0, scale: 1.65, rotation: 25, duration: .14, ease: 'power2.in' }, .095)
           .to(core, { autoAlpha: 0, scale: .08, duration: .08, ease: 'power2.in' }, .10)
           .set(pair, { rotation: 0 }, .11)
-          .fromTo(doctor, { x: 0, y: 0, scale: .1, autoAlpha: 0 }, { x: () => -Math.min(innerWidth * .39, 620), y: () => innerHeight * .14, scale: 1.06, autoAlpha: 1, duration: .35, ease: 'power2.out', immediateRender: false }, .11)
-          .fromTo(patient, { x: 0, y: 0, scale: .1, autoAlpha: 0 }, { x: () => Math.min(innerWidth * .39, 620), y: () => innerHeight * .21, scale: 1.06, autoAlpha: 1, duration: .35, ease: 'power2.out', immediateRender: false }, .11)
+          .fromTo(doctor, { x: 0, y: 0, scale: .1, autoAlpha: 0 }, { x: () => -Math.min(innerWidth * .39, 620), y: () => innerHeight * .14, scale: 1.06, autoAlpha: 1, duration: .28, ease: 'power2.out', immediateRender: false }, .18)
+          .fromTo(patient, { x: 0, y: 0, scale: .1, autoAlpha: 0 }, { x: () => Math.min(innerWidth * .39, 620), y: () => innerHeight * .21, scale: 1.06, autoAlpha: 1, duration: .28, ease: 'power2.out', immediateRender: false }, .18)
           .to(doctor, { x: () => -Math.min(innerWidth * .32, 520), y: () => innerHeight * .28, scale: .88, duration: .48, ease: 'power1.inOut' }, .50)
           .to(patient, { x: () => Math.min(innerWidth * .32, 520), y: () => innerHeight * .28, scale: .88, duration: .48, ease: 'power1.inOut' }, .50)
           .to(rings, { autoAlpha: .75, scale: 1.7, stagger: .014, duration: .08, ease: 'power2.out' }, .035)
@@ -466,7 +466,7 @@ export default function NarrativeEnergy() {
             duration: .16,
             ease: 'power2.out',
             immediateRender: false,
-          }, .64)
+          }, .66)
           .to(doctor, {
             x: 0,
             y: 0,
@@ -904,6 +904,9 @@ export default function NarrativeEnergy() {
         if (solutionOwnsSphere) {
           gsap.set([logo, fracture], { autoAlpha: 0 });
           applyTimelineAtScroll(solutionTimeline);
+          const mergeTime = solutionTimeline.time();
+          if (mergeTime <= (compactMotion ? .66 : .075)) gsap.set(core, { autoAlpha: 0 });
+          if (mergeTime >= (compactMotion ? .66 : .075)) gsap.set(particles, { autoAlpha: 0 });
           return;
         }
 
@@ -915,9 +918,16 @@ export default function NarrativeEnergy() {
           solutionTimeline.progress(0, true);
           gsap.set(logo, { autoAlpha: 0 });
           applyTimelineAtScroll(splitTimeline);
+          const splitTime = splitTimeline.time();
+          // The central sphere and the two independent spheres are mutually
+          // exclusive. These absolute boundary states also remove a fracture
+          // left by a later timeline after a fast reverse jump.
+          if (splitTime >= (compactMotion ? .29 : .18)) gsap.set(core, { autoAlpha: 0 });
+          if (splitTime >= (compactMotion ? .52 : .235)) gsap.set(fracture, { autoAlpha: 0 });
           return;
         }
 
+        gsap.set([fracture, rings], { autoAlpha: 0 });
         renderHero(heroTrigger.progress);
       };
 
