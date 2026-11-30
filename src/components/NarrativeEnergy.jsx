@@ -868,8 +868,7 @@ export default function NarrativeEnergy() {
         }
 
         const consequenceRect = consequences.getBoundingClientRect();
-        const consequenceProgress = consequenceTimeline.scrollTrigger?.progress ?? 0;
-        if (consequenceProgress > 0 || consequenceRect.top < innerHeight * .98) {
+        if (consequenceRect.top < innerHeight * .98) {
           root.classList.add('is-closing');
           gsap.set([logo, fracture], { autoAlpha: 0 });
           gsap.set(particles, { autoAlpha: 0 });
@@ -894,14 +893,13 @@ export default function NarrativeEnergy() {
         }
 
         const solutionRect = solution.getBoundingClientRect();
-        const solutionProgress = solutionTimeline.scrollTrigger?.progress ?? 0;
         // On desktop the section geometry is authoritative. During a rapid
         // reverse scroll GSAP may report the previous timeline progress for a
         // frame even though Ecosystem is already below the viewport; using
         // that stale value was what occasionally kept the large sphere alive
         // behind the Sfida cards. Keep the established mobile threshold.
         const solutionOwnsSphere = compactMotion
-          ? (solutionProgress > 0 || solutionRect.top < innerHeight)
+          ? window.scrollY >= solutionTimeline.scrollTrigger.start - 1
           : solutionRect.top < innerHeight - 1;
         if (solutionOwnsSphere) {
           gsap.set([logo, fracture], { autoAlpha: 0 });
@@ -912,6 +910,9 @@ export default function NarrativeEnergy() {
         const problemRect = problems.getBoundingClientRect();
         const problemProgress = splitTimeline.scrollTrigger?.progress ?? 0;
         if (problemProgress > 0 || problemRect.top < innerHeight) {
+          // Reset the later chapter first. Its timeline also owns the core and
+          // can otherwise leave the merged sphere behind the challenge cards.
+          solutionTimeline.progress(0, true);
           gsap.set(logo, { autoAlpha: 0 });
           applyTimelineAtScroll(splitTimeline);
           return;
@@ -922,6 +923,17 @@ export default function NarrativeEnergy() {
 
       let reconcileFrame = 0;
       let settleFrame = 0;
+      let lastScrollY = window.scrollY;
+      const reconcileReverseFrame = () => {
+        const currentY = window.scrollY;
+        if (currentY < lastScrollY - .5 && !reconcileFrame) {
+          reconcileFrame = requestAnimationFrame(() => {
+            reconcileFrame = 0;
+            reconcileNarrativeState();
+          });
+        }
+        lastScrollY = currentY;
+      };
       const scheduleReconcile = () => {
         if (reconcileFrame) cancelAnimationFrame(reconcileFrame);
         if (settleFrame) cancelAnimationFrame(settleFrame);
@@ -944,6 +956,7 @@ export default function NarrativeEnergy() {
       };
 
       ScrollTrigger.addEventListener('refresh', scheduleReconcile);
+      ScrollTrigger.addEventListener('update', reconcileReverseFrame);
       if (!compactMotion) ScrollTrigger.addEventListener('scrollEnd', reconcileAfterScroll);
       window.addEventListener('pageshow', scheduleReconcile);
       window.addEventListener('load', scheduleReconcile);
@@ -962,6 +975,7 @@ export default function NarrativeEnergy() {
         usecaseEntryTrigger.kill();
         usecaseTrigger.kill();
         ScrollTrigger.removeEventListener('refresh', scheduleReconcile);
+        ScrollTrigger.removeEventListener('update', reconcileReverseFrame);
         if (!compactMotion) ScrollTrigger.removeEventListener('scrollEnd', reconcileAfterScroll);
         window.removeEventListener('pageshow', scheduleReconcile);
         window.removeEventListener('load', scheduleReconcile);

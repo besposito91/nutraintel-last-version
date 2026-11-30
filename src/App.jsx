@@ -33,7 +33,7 @@ export default function App() {
     // instead of refreshing their measurements halfway through the gesture.
     ScrollTrigger.config({ ignoreMobileResize: useNativeScroll });
     const lenis = useNativeScroll ? null : new Lenis({
-        lerp: touchInput ? .105 : .12,
+        lerp: touchInput ? .105 : .18,
         smoothWheel: true,
         wheelMultiplier: 1,
         touchMultiplier: touchInput ? 1.14 : 1,
@@ -41,8 +41,8 @@ export default function App() {
           const amount = Math.abs(data.deltaY);
           const trackpad = data.event.deltaMode === 0 && amount < 80;
           if (!trackpad || amount === 0) return true;
-          const factor = amount < 5 ? 1.3 : amount > 28 ? .72 : 1;
-          data.deltaY = Math.sign(data.deltaY) * Math.min(58, amount * factor);
+          const factor = amount > 28 ? .8 : 1;
+          data.deltaY = Math.sign(data.deltaY) * Math.min(48, amount * factor);
           return true;
         },
         syncTouch: false,
