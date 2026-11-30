@@ -3142,49 +3142,6 @@ p strong {
   }
 }
 
-/* Iubenda resta il gestore del consenso, ma i suoi richiami automatici non
-   occupano il footer: l'utente usa i link legali e il comando preferenze qui sotto. */
-#iub-legal-footer,
-.iub__us-widget,
-.iubenda-tp-btn[data-tp-float] {
-  display: none !important;
-}
-
-.foot-policy-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 8px 18px;
-}
-
-.foot-policy-links a,
-.foot-policy-link {
-  appearance: none;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  line-height: inherit;
-  text-decoration: underline;
-  text-decoration-color: rgba(240, 249, 251, .35);
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.foot-policy-links a:hover,
-.foot-policy-link:hover {
-  color: #fff;
-  text-decoration-color: currentColor;
-}
-
-@media (max-width: 720px) {
-  .foot-policy-links {
-    justify-content: flex-start;
-  }
-}
-
 /* Frecce dell'Ecosistema: visibili e interattive esclusivamente su desktop. */
 .ecosystem-desktop-controls {
   display: none;

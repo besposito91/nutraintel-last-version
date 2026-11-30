@@ -57,8 +57,6 @@ export default function Prelaunch() {
             data-height="708"
             data-layout-iframe-id="inline-form-feIEsg9uiZD6VjWi0cv4"
             data-form-id="feIEsg9uiZD6VjWi0cv4"
-            data-cookie-consent="true"
-            data-cookie-consent-provider="auto"
             title="Optin Landing NutraIntel"
           />
         </div>
