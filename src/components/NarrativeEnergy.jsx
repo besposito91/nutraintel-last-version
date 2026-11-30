@@ -401,6 +401,15 @@ export default function NarrativeEnergy() {
           end: 'top top',
           scrub: storyScrub,
           invalidateOnRefresh: true,
+          // When a fast reverse scroll crosses the whole Ecosystem hand-off
+          // in one frame, this timeline can be evaluated after the preceding
+          // split timeline because both animate the same fixed elements.
+          // Re-apply the absolute Sfida state at the boundary so the merged
+          // sphere can never remain painted over the separated particles.
+          onLeaveBack: () => {
+            const progress = splitTimeline.scrollTrigger?.progress ?? 0;
+            splitTimeline.invalidate().progress(progress, true);
+          },
         },
       });
 
@@ -883,7 +892,15 @@ export default function NarrativeEnergy() {
 
         const solutionRect = solution.getBoundingClientRect();
         const solutionProgress = solutionTimeline.scrollTrigger?.progress ?? 0;
-        if (solutionProgress > 0 || solutionRect.top < innerHeight) {
+        // On desktop the section geometry is authoritative. During a rapid
+        // reverse scroll GSAP may report the previous timeline progress for a
+        // frame even though Ecosystem is already below the viewport; using
+        // that stale value was what occasionally kept the large sphere alive
+        // behind the Sfida cards. Keep the established mobile threshold.
+        const solutionOwnsSphere = compactMotion
+          ? (solutionProgress > 0 || solutionRect.top < innerHeight)
+          : solutionRect.top < innerHeight - 1;
+        if (solutionOwnsSphere) {
           gsap.set([logo, fracture], { autoAlpha: 0 });
           applyTimelineAtScroll(solutionTimeline);
           return;
@@ -924,6 +941,7 @@ export default function NarrativeEnergy() {
       };
 
       ScrollTrigger.addEventListener('refresh', scheduleReconcile);
+      if (!compactMotion) ScrollTrigger.addEventListener('scrollEnd', reconcileAfterScroll);
       window.addEventListener('pageshow', scheduleReconcile);
       window.addEventListener('load', scheduleReconcile);
       window.addEventListener('hashchange', scheduleReconcile);
@@ -941,6 +959,7 @@ export default function NarrativeEnergy() {
         usecaseEntryTrigger.kill();
         usecaseTrigger.kill();
         ScrollTrigger.removeEventListener('refresh', scheduleReconcile);
+        if (!compactMotion) ScrollTrigger.removeEventListener('scrollEnd', reconcileAfterScroll);
         window.removeEventListener('pageshow', scheduleReconcile);
         window.removeEventListener('load', scheduleReconcile);
         window.removeEventListener('hashchange', scheduleReconcile);
