@@ -10,7 +10,6 @@ export default function Hero() {
   const { t } = useLanguage();
 
   useLayoutEffect(() => {
-    let mobileFrame = 0;
     let cleanupMobileListeners = () => {};
     const ctx = gsap.context(() => {
       const compactIntro = matchMedia('(max-width: 720px), (pointer: coarse)').matches;
@@ -140,11 +139,9 @@ export default function Hero() {
         let pendingProgress = 0;
         const queueMobileRender = (progress) => {
           pendingProgress = progress;
-          if (mobileFrame) return;
-          mobileFrame = requestAnimationFrame(() => {
-            mobileFrame = 0;
-            renderMobile(pendingProgress);
-          });
+          // ScrollTrigger is already frame-synchronised. Rendering directly
+          // avoids a second-frame delay after a quick swipe or reverse jump.
+          renderMobile(pendingProgress);
         };
 
         const mobileTrigger = ScrollTrigger.create({
@@ -177,10 +174,6 @@ export default function Hero() {
           if (window.scrollY <= 2) {
             mobileTrigger.getTween()?.kill();
             pendingProgress = 0;
-            if (mobileFrame) {
-              cancelAnimationFrame(mobileFrame);
-              mobileFrame = 0;
-            }
             renderMobile(0);
             navigatingToTop = false;
             return;
@@ -223,7 +216,6 @@ export default function Hero() {
 
     }, ref);
     return () => {
-      if (mobileFrame) cancelAnimationFrame(mobileFrame);
       cleanupMobileListeners();
       ctx.revert();
     };

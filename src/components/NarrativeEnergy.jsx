@@ -177,6 +177,10 @@ export default function NarrativeEnergy() {
          * track the gesture without the former frame-to-frame jumps.
          */
         if (compactMotion) {
+          // The mobile logo width can settle after the first font/image pass
+          // or after the browser chrome changes the visual viewport. Reading
+          // it here prevents a stale opening position after a fast jump back.
+          measuredLogo = logoSize();
           const pathProgress = smooth(.015, .36, progress);
           const doctorStart = { x: .263, y: mobileHeadY(doctor, .275, measuredLogo) / measuredLogo };
           const patientStart = { x: -.233, y: mobileHeadY(patient, .26, measuredLogo) / measuredLogo };
@@ -283,6 +287,12 @@ export default function NarrativeEnergy() {
       let pendingHeroProgress = 0;
       const queueHeroRender = (progress) => {
         pendingHeroProgress = progress;
+        // ScrollTrigger already updates on the animation frame. A second RAF
+        // made the mobile logo trail the real scroll position by one frame.
+        if (compactMotion) {
+          renderHero(pendingHeroProgress);
+          return;
+        }
         if (heroFrame) return;
         heroFrame = requestAnimationFrame(() => {
           heroFrame = 0;
@@ -739,14 +749,13 @@ export default function NarrativeEnergy() {
           trigger: consequences,
           start: 'top bottom',
           end: compactMotion ? 'top 10%' : 'top 12%',
-          // A short catch-up preserves the burst on fast mobile swipes while
-          // desktop keeps its established wheel-locked behaviour.
-          scrub: compactMotion ? .85 : consequenceScrub,
+          // Mobile must remain tied to the finger. A numeric scrub kept
+          // repainting this shared sphere after the swipe had already ended.
+          scrub: consequenceScrub,
           invalidateOnRefresh: true,
       
           onEnter: () => {
             root.classList.add('is-closing');
-            consequenceTimeline.invalidate();
           },
       
           onEnterBack: () => {
@@ -859,6 +868,8 @@ export default function NarrativeEnergy() {
        */
       const applyTimelineAtScroll = (timeline) => {
         const progress = timeline.scrollTrigger?.progress ?? 0;
+        const scrubTween = timeline.scrollTrigger?.getTween?.();
+        if (typeof scrubTween?.kill === 'function') scrubTween.kill();
         // Re-render at the measured scroll position without invalidating the
         // tweens. Invalidation on every reverse frame re-captured their start
         // values from the preceding chapter and made the sphere change size
@@ -923,6 +934,7 @@ export default function NarrativeEnergy() {
           : solutionRect.top < innerHeight - 1;
         if (solutionOwnsSphere) {
           gsap.set([logo, fracture], { autoAlpha: 0 });
+          gsap.set(mobileBackdrop, { opacity: 0 });
           applyTimelineAtScroll(solutionTimeline);
           const mergeTime = solutionTimeline.time();
           // Match the actual hand-off in each timeline. The old desktop
@@ -938,6 +950,7 @@ export default function NarrativeEnergy() {
         const problemProgress = splitTimeline.scrollTrigger?.progress ?? 0;
         if (problemProgress > 0 || problemRect.top < innerHeight) {
           gsap.set(logo, { autoAlpha: 0 });
+          gsap.set(mobileBackdrop, { opacity: 0 });
           applyTimelineAtScroll(splitTimeline);
           const splitTime = splitTimeline.time();
           // The central sphere and the two independent spheres are mutually
@@ -954,8 +967,9 @@ export default function NarrativeEnergy() {
 
       let reconcileFrame = 0;
       let settleFrame = 0;
+      let mobileScrollFrame = 0;
       let lastScrollY = window.scrollY;
-      const reconcileReverseFrame = () => {
+      const reconcileScrollFrame = () => {
         const currentY = window.scrollY;
         if (currentY < lastScrollY - .5 && !reconcileFrame) {
           reconcileFrame = requestAnimationFrame(() => {
@@ -964,6 +978,17 @@ export default function NarrativeEnergy() {
           });
         }
         lastScrollY = currentY;
+      };
+      const reconcileMobileScroll = () => {
+        if (!compactMotion || mobileScrollFrame) return;
+        // ScrollTrigger and the browser both batch touch scrolling on RAF. By
+        // registering this passive listener after the triggers, this commit is
+        // queued after their writes and the current chapter always wins before
+        // the frame is painted, even when a swipe skips several boundaries.
+        mobileScrollFrame = requestAnimationFrame(() => {
+          mobileScrollFrame = 0;
+          reconcileNarrativeState();
+        });
       };
       const scheduleReconcile = () => {
         if (reconcileFrame) cancelAnimationFrame(reconcileFrame);
@@ -987,8 +1012,9 @@ export default function NarrativeEnergy() {
       };
 
       ScrollTrigger.addEventListener('refresh', scheduleReconcile);
-      ScrollTrigger.addEventListener('update', reconcileReverseFrame);
-      if (!compactMotion) ScrollTrigger.addEventListener('scrollEnd', reconcileAfterScroll);
+      if (compactMotion) window.addEventListener('scroll', reconcileMobileScroll, { passive: true });
+      else ScrollTrigger.addEventListener('update', reconcileScrollFrame);
+      ScrollTrigger.addEventListener('scrollEnd', reconcileAfterScroll);
       window.addEventListener('pageshow', scheduleReconcile);
       window.addEventListener('load', scheduleReconcile);
       window.addEventListener('hashchange', scheduleReconcile);
@@ -1001,13 +1027,15 @@ export default function NarrativeEnergy() {
         if (heroFrame) cancelAnimationFrame(heroFrame);
         if (reconcileFrame) cancelAnimationFrame(reconcileFrame);
         if (settleFrame) cancelAnimationFrame(settleFrame);
+        if (mobileScrollFrame) cancelAnimationFrame(mobileScrollFrame);
         initialMarkerCall.kill();
         heroTrigger.kill();
         usecaseEntryTrigger.kill();
         usecaseTrigger.kill();
         ScrollTrigger.removeEventListener('refresh', scheduleReconcile);
-        ScrollTrigger.removeEventListener('update', reconcileReverseFrame);
-        if (!compactMotion) ScrollTrigger.removeEventListener('scrollEnd', reconcileAfterScroll);
+        if (compactMotion) window.removeEventListener('scroll', reconcileMobileScroll);
+        else ScrollTrigger.removeEventListener('update', reconcileScrollFrame);
+        ScrollTrigger.removeEventListener('scrollEnd', reconcileAfterScroll);
         window.removeEventListener('pageshow', scheduleReconcile);
         window.removeEventListener('load', scheduleReconcile);
         window.removeEventListener('hashchange', scheduleReconcile);
