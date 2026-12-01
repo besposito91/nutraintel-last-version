@@ -597,9 +597,10 @@ export default function NarrativeEnergy() {
           trigger: usecases,
           start: 'top bottom',
           end: 'top top',
-          // A short catch-up keeps the expansion visible even when a phone
-          // advances almost a full viewport with one fast swipe.
-          scrub: compactMotion ? .85 : storyScrub,
+          // On mobile this chapter is now a steady intermediate sphere. Keep
+          // it locked to the real scroll position: a numeric chase can keep
+          // repainting the large sphere after a quick reverse navigation.
+          scrub: storyScrub,
           invalidateOnRefresh: true,
           onEnter: () => setUsecaseTransitionRendering(true),
           onEnterBack: () => setUsecaseTransitionRendering(true),
@@ -873,7 +874,7 @@ export default function NarrativeEnergy() {
         // stopping their catch-up tween here prevents a stale lower chapter
         // from repainting the large sphere behind the opening logo.
         if (window.scrollY <= 2) {
-          [consequenceTimeline, solutionTimeline, splitTimeline].forEach((timeline) => {
+          [consequenceTimeline, usecaseEntryTimeline, solutionTimeline, splitTimeline].forEach((timeline) => {
             const scrubTween = timeline.scrollTrigger?.getTween?.();
             if (typeof scrubTween?.kill === 'function') scrubTween.kill();
           });

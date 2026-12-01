@@ -3202,4 +3202,35 @@ p strong {
     cursor: default;
   }
 
+  /* Gli stessi expanding dots usati su mobile, mantenuti orizzontali nei
+     due caroselli desktop. */
+  .solution-progress,
+  .usecases-progress {
+    align-items: center;
+    gap: 7px;
+  }
+
+  .solution-progress i,
+  .usecases-progress i {
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(5, 44, 67, .28);
+    box-shadow: none;
+    transition:
+      width .36s cubic-bezier(.16, 1, .3, 1),
+      flex-basis .36s cubic-bezier(.16, 1, .3, 1),
+      background .28s ease,
+      box-shadow .28s ease;
+  }
+
+  .solution-progress i.on,
+  .usecases-progress i.on {
+    flex-basis: 28px;
+    width: 28px;
+    background: linear-gradient(90deg, var(--green), var(--sky));
+    box-shadow: 0 4px 12px rgba(5, 83, 108, .2);
+  }
+
 }

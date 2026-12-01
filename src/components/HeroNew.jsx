@@ -57,6 +57,11 @@ export default function Hero() {
           const amount = clamp(0, 1, (value - start) / (end - start));
           return amount * amount * (3 - 2 * amount);
         };
+        let navigatingToTop = false;
+        const handleNavigationStart = (event) => {
+          navigatingToTop = Number(event.detail?.target) <= 2;
+        };
+        window.addEventListener('nutraintel:navigation-start', handleNavigationStart);
 
         gsap.set(mobileFill, { opacity: 0, force3D: true });
         mobileFill.style.transform = 'translate3d(-50%, -50%, 0) scale(.085)';
@@ -149,6 +154,9 @@ export default function Hero() {
           invalidateOnRefresh: true,
           snap: reducedMotion ? false : {
             snapTo: (value, trigger) => {
+              // The footer/nav command owns the journey to the absolute top.
+              // Do not let the hero's intermediate story snap interrupt it.
+              if (navigatingToTop) return 0;
               if (trigger.direction > 0) return value < .90 ? .72 : 1;
               return value > .72 ? .72 : 0;
             },
@@ -174,6 +182,7 @@ export default function Hero() {
               mobileFrame = 0;
             }
             renderMobile(0);
+            navigatingToTop = false;
             return;
           }
           queueMobileRender(mobileTrigger.progress);
@@ -182,6 +191,7 @@ export default function Hero() {
         window.addEventListener('pageshow', reconcileMobileHero);
 
         cleanupMobileListeners = () => {
+          window.removeEventListener('nutraintel:navigation-start', handleNavigationStart);
           window.removeEventListener('nutraintel:scroll-settled', reconcileMobileHero);
           window.removeEventListener('pageshow', reconcileMobileHero);
         };
