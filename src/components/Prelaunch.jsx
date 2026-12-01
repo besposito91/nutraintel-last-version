@@ -1,7 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../i18n.jsx';
 
+const MOBILE_FORM_QUERY = '(max-width: 720px)';
+
 export default function Prelaunch() {
+  const sectionRef = useRef(null);
+  const [formReady, setFormReady] = useState(() => (
+    typeof window === 'undefined' || !window.matchMedia(MOBILE_FORM_QUERY).matches
+  ));
   const { t, language } = useLanguage();
   const titleParts = t('pre.title').match(/^(.*?)(,\s|\s–\s)([^,–]+)$/);
   const titleBefore = titleParts ? `${titleParts[1]}${titleParts[2].trim()}` : t('pre.title');
@@ -17,6 +23,38 @@ export default function Prelaunch() {
     : cardTitle;
 
   useEffect(() => {
+    if (formReady) return undefined;
+
+    const section = sectionRef.current;
+    const mobileQuery = window.matchMedia(MOBILE_FORM_QUERY);
+    const revealForm = () => setFormReady(true);
+    const handleFormIntent = (event) => {
+      if (event.target.closest?.('a[href="#prelancio"]')) revealForm();
+    };
+    const handleViewportChange = (event) => {
+      if (!event.matches) revealForm();
+    };
+    const observer = 'IntersectionObserver' in window && section
+      ? new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) revealForm();
+        }, { rootMargin: '1800px 0px', threshold: 0 })
+      : null;
+
+    observer?.observe(section);
+    document.addEventListener('click', handleFormIntent, true);
+    mobileQuery.addEventListener?.('change', handleViewportChange);
+    if (window.location.hash === '#prelancio') revealForm();
+
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener('click', handleFormIntent, true);
+      mobileQuery.removeEventListener?.('change', handleViewportChange);
+    };
+  }, [formReady]);
+
+  useEffect(() => {
+    if (!formReady) return undefined;
+
     const src = 'https://api.digitisuite.io/js/form_embed.js';
     if (document.querySelector(`script[src="${src}"]`)) return;
 
@@ -25,10 +63,10 @@ export default function Prelaunch() {
     script.async = true;
     document.body.appendChild(script);
     return undefined;
-  }, []);
+  }, [formReady]);
 
   return (
-    <section className="pre" id="prelancio" aria-labelledby="pre-title" data-section="7">
+    <section ref={sectionRef} className="pre" id="prelancio" aria-labelledby="pre-title" data-section="7">
       <div className="pre-head">
         <h2 id="pre-title" data-blur className="t-display">
           {titleBefore}
@@ -46,19 +84,26 @@ export default function Prelaunch() {
           
         </div>
         <div className="pcard pform pform-embed" data-fade>
-          <iframe
-            className="digitisuite-form-embed"
-            src="https://api.digitisuite.io/widget/form/feIEsg9uiZD6VjWi0cv4"
-            loading="eager"
-            style={{ width: '100%', height: '708px', border: 'none', borderRadius: '8px' }}
-            id="inline-form-feIEsg9uiZD6VjWi0cv4"
-            data-layout="{'id':'INLINE'}"
-            data-form-name="Optin Landing NutraIntel"
-            data-height="708"
-            data-layout-iframe-id="inline-form-feIEsg9uiZD6VjWi0cv4"
-            data-form-id="feIEsg9uiZD6VjWi0cv4"
-            title="Optin Landing NutraIntel"
-          />
+          {formReady ? (
+            <iframe
+              className="digitisuite-form-embed"
+              src="https://api.digitisuite.io/widget/form/feIEsg9uiZD6VjWi0cv4"
+              loading="eager"
+              style={{ width: '100%', height: '708px', border: 'none', borderRadius: '8px' }}
+              id="inline-form-feIEsg9uiZD6VjWi0cv4"
+              data-layout="{'id':'INLINE'}"
+              data-form-name="Optin Landing NutraIntel"
+              data-height="708"
+              data-layout-iframe-id="inline-form-feIEsg9uiZD6VjWi0cv4"
+              data-form-id="feIEsg9uiZD6VjWi0cv4"
+              title="Optin Landing NutraIntel"
+            />
+          ) : (
+            <div className="digitisuite-form-placeholder" role="status" aria-live="polite">
+              <span className="digitisuite-form-spinner" aria-hidden="true" />
+              <span>Caricamento modulo…</span>
+            </div>
+          )}
         </div>
       </div>
     </section>

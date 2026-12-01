@@ -1559,6 +1559,29 @@ p strong {
   background: transparent;
 }
 
+.digitisuite-form-placeholder {
+  min-height: 708px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.digitisuite-form-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(5, 59, 92, .14);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: form-spinner .8s linear infinite;
+}
+
+@keyframes form-spinner {
+  to { transform: rotate(360deg); }
+}
+
 /*
   CONTROLLI DIMENSIONE ECOSISTEMA
   - focus-size: dimensione dell'immagine attiva
