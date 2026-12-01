@@ -2,7 +2,24 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <script type="text/javascript" src="https://embeds.iubenda.com/widgets/7e21bce2-5e0e-404d-b422-a555604a1d20.js"></script>
+    <script type="text/javascript">
+      (() => {
+        const loadIubenda = () => {
+          if (document.querySelector('script[data-nutraintel-iubenda]')) return;
+          const script = document.createElement('script');
+          script.src = 'https://embeds.iubenda.com/widgets/7e21bce2-5e0e-404d-b422-a555604a1d20.js';
+          script.dataset.nutraintelIubenda = 'true';
+          script.async = true;
+          document.head.appendChild(script);
+        };
+
+        if (window.matchMedia('(max-width: 720px)').matches) {
+          window.addEventListener('load', () => requestAnimationFrame(loadIubenda), { once: true });
+        } else {
+          loadIubenda();
+        }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NutraIntel | Ecosistema smart per professionisti della nutrizione</title>
     <meta name="description" content="NutraIntel è il software per nutrizionisti che collega bilancia smart, app paziente e portale professionale per il monitoraggio e il follow-up nutrizionale." />
