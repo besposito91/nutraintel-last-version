@@ -147,14 +147,6 @@ export default function Workflow() {
     };
   }, [cases.length]);
 
-  /* NAVIGAZIONE CON FRECCE — conservata per un eventuale ripristino.
-  const goToStep = (direction) => {
-    setStep((current) => (
-      (current + direction + cases.length) % cases.length
-    ));
-  };
-  */
-
   const item = cases[step];
 
   return (
@@ -191,31 +183,6 @@ export default function Workflow() {
           ))}
         </div>
 
-        {/* NAVIGAZIONE CON FRECCE — nascosta durante il test infinite scroll.
-        <nav className="solution-controls" aria-label="Navigazione casi d'uso">
-
-          <button
-            type="button"
-            className="solution-arrow solution-arrow-prev"
-            onClick={() => goToStep(-1)}
-            aria-label="Caso precedente"
-          >
-            <span aria-hidden="true">‹</span>
-          </button>
-
-          <button
-            type="button"
-            className="solution-arrow solution-arrow-next"
-            onClick={() => goToStep(1)}
-            aria-label="Caso successivo"
-          >
-            <span aria-hidden="true">›</span>
-          </button>
-
-        </nav>
-        */}
-
-        
         <div className="usecases-progress" aria-hidden="true">
           {cases.map((caseItem, index) => (
             <i

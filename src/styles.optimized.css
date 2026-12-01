@@ -132,17 +132,10 @@
   }
 }
 
-/* Language selector */
-.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .nav-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
-.language-menu{position:relative}
-.language-menu select{height:40px;min-width:104px;padding:0 30px 0 12px;border:1px solid rgba(5,44,67,.16);border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink);font:650 9px/1 'Onest Variable',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;outline:none;cursor:pointer}
-.language-menu select:focus-visible{border-color:var(--cta);box-shadow:0 0 0 3px rgba(16,149,167,.14)}
-html[lang="de"] .nav-links{gap:clamp(12px,2vw,32px);font-size:9px}
-html[lang="de"] .nav-cta .btn{padding-inline:14px;font-size:9px}
 @media(max-width:900px){.nav-links{display:none}}
-@media(max-width:720px){.nav-actions{gap:6px}.language-menu select{height:34px;min-width:62px;width:62px;padding:0 8px;font-size:8px}.language-menu option{font-size:12px}.nav-cta .btn{max-width:142px;white-space:normal;text-align:center;line-height:1.05}}
-@media(max-width:420px){.nav{gap:8px}.nav-logo{font-size:20px}.language-menu select{min-width:54px;width:54px;padding-inline:6px}.nav-cta .btn{max-width:124px;padding-inline:9px;font-size:7px}}
+@media(max-width:720px){.nav-cta .btn{max-width:142px;white-space:normal;text-align:center;line-height:1.05}}
+@media(max-width:420px){.nav{gap:8px}.nav-logo{font-size:20px}.nav-cta .btn{max-width:124px;padding-inline:9px;font-size:7px}}
 @media(prefers-reduced-motion:reduce){.solution-orbit>svg,.solution-orbit::after{animation:none}.uc-actor-panel.is-visible{animation:none}}
 
 /* Navigation, rupture, video and FAQ */
@@ -543,10 +536,6 @@ main{position:relative;background:
 
 }
 
-.language-menu {
-  display: none;
-}
-
 /* CONSEGUENZE — layout a due colonne */
 
 .consequences {
@@ -629,10 +618,6 @@ main{position:relative;background:
 
 .consequence-copy h3 span {
   display: block;
-}
-
-.mobile-swipe-hint {
-  display: none;
 }
 
 @media (max-width: 720px) {
@@ -2762,64 +2747,6 @@ p strong {
     overflow: hidden !important;
   }
 
-  .mobile-swipe-hint {
-    position: absolute;
-    z-index: 40;
-    left: 50%;
-    bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 38px;
-    padding: 7px 10px 7px 12px;
-    border: 1px solid rgba(255,255,255,.48);
-    border-radius: 999px;
-    background: rgba(4,48,73,.86);
-    box-shadow: 0 10px 28px rgba(3,31,48,.18);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 650;
-    letter-spacing: .025em;
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    transform: translate3d(-50%, 10px, 0);
-    transition: opacity .28s ease, visibility .28s ease, transform .38s var(--ease);
-    pointer-events: none;
-  }
-
-  .mobile-swipe-hint.is-visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translate3d(-50%, 0, 0);
-  }
-
-  .mobile-swipe-hint-icon {
-    display: inline-grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.16);
-    font-size: 16px;
-    animation: mobile-swipe-cue 1.45s ease-in-out infinite;
-  }
-
-  .mobile-swipe-hint small {
-    display: inline-grid;
-    place-items: center;
-    min-width: 28px;
-    height: 24px;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: rgba(255,255,255,.14);
-    font-size: 11px;
-    font-weight: 700;
-  }
-
-  .consequences .mobile-swipe-hint {
-    bottom: 12px;
-  }
 }
 
 /* Mobile: ogni use case e' una card completa sopra il cerchio di fondo.
@@ -3060,15 +2987,6 @@ p strong {
   .usecases-card-head {
     display: none;
   }
-}
-
-@keyframes mobile-swipe-cue {
-  0%, 100% { transform: translateX(-2px); }
-  50% { transform: translateX(2px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mobile-swipe-hint-icon { animation: none; }
 }
 
 /* Logo orizzontale nella sola navbar; il footer mantiene il marchio compatto. */

@@ -8,15 +8,11 @@ export default function Prelaunch() {
   const [formReady, setFormReady] = useState(() => (
     typeof window === 'undefined' || !window.matchMedia(MOBILE_FORM_QUERY).matches
   ));
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const titleParts = t('pre.title').match(/^(.*?)(,\s|\s–\s)([^,–]+)$/);
   const titleBefore = titleParts ? `${titleParts[1]}${titleParts[2].trim()}` : t('pre.title');
   const titleHighlight = titleParts?.[3] || '';
-  const cardFocus = {
-    it: 'Il tuo prossimo vantaggio competitivo inizia qui.',
-    en: 'Do not wait',
-    de: 'Warten Sie nicht',
-  }[language] || '';
+  const cardFocus = 'Il tuo prossimo vantaggio competitivo inizia qui.';
   const cardTitle = t('pre.cardTitle');
   const cardTitleRest = cardFocus && cardTitle.startsWith(cardFocus)
     ? cardTitle.slice(cardFocus.length)

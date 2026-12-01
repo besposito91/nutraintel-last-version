@@ -25,7 +25,7 @@ function ImpactLines({ strong, rest }) {
 
 export default function Consequences() {
   const sectionRef = useRef(null);
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -97,7 +97,7 @@ export default function Consequences() {
       <header className="consequences-head">
         <h2 id="consequences-title" className="t-display">
           {t('impact.titleBefore')}
-          {language === 'it' && <br />}
+          <br />
           <span className="highlight">{t('impact.titleHighlight')}</span>
           {t('impact.titleAfter')}
         </h2>

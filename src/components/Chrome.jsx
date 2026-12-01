@@ -1,22 +1,11 @@
 import { useEffect, useState } from 'react';
-import { languageOptions, useLanguage } from '../i18n.jsx';
+import { useLanguage } from '../i18n.jsx';
 
 function goToTop(event) {
   event.preventDefault();
   window.dispatchEvent(new CustomEvent('nutraintel:scroll-to', { detail: { target: 0 } }));
 }
  
-function LanguageMenu() {
-  const { language, setLanguage } = useLanguage();
-  return (
-    <label className="language-menu">
-      <span className="sr-only">Language</span>
-      <select value={language} onChange={(event) => setLanguage(event.target.value)} aria-label="Language">
-        {languageOptions.map((item) => <option value={item.code} key={item.code}>{item.short} · {item.label}</option>)}
-      </select>
-    </label>
-  );
-}
 export function Nav() {
   const { t } = useLanguage();
   return (
@@ -27,7 +16,7 @@ export function Nav() {
       <nav className="nav-links" aria-label={t('nav.sections')}>
         <a href="#problema">{t('nav.challenge')}</a><a href="#monitoraggio">{t('nav.solution')}</a><a href="#use-case">{t('nav.usecases')}</a><a href="#video">{t('nav.video')}</a><a href="#faq">{t('nav.faq')}</a>
       </nav>
-      <div className="nav-actions"><LanguageMenu /><div className="nav-cta"><a className="btn btn-dark xs" href="#prelancio">{t('nav.cta')}</a></div></div>
+      <div className="nav-actions"><div className="nav-cta"><a className="btn btn-dark xs" href="#prelancio">{t('nav.cta')}</a></div></div>
     </header>
   );
 }
@@ -43,20 +32,6 @@ export function Progress() {
     return () => io.disconnect();
   }, []);
   return <div className="progress" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <i key={i} className={i === active ? 'on' : ''} />)}</div>;
-}
- 
-export function Outro() {
-  const { t } = useLanguage();
-  return (
-    <section className="outro" aria-labelledby="outro-title">
-      <div className="outro-blobs" aria-hidden="true"><i /><i /><i /></div>
-      <h2 id="outro-title" data-blur-simple>{t('impact.title')}</h2>
-      <div className="btns center" data-fade>
-        <a className="btn btn-dark" href="#prelancio">{t('nav.cta')}</a>
-        <a className="btn btn-line" href="#video">{t('nav.video')}</a>
-      </div>
-    </section>
-  );
 }
  
 export function Footer() {
