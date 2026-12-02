@@ -68,6 +68,10 @@ export function Footer() {
       </div>
       <div className="foot-bot">
         <span>{t('footer.copyright')}</span>
+        <nav className="foot-legal" aria-label="Informative legali">
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/privacy-policy/#cookie">Cookie Policy</a>
+        </nav>
       </div>
     </footer>
   );

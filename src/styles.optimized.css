@@ -2241,6 +2241,26 @@ p strong {
   font-size: 9px;
 }
 
+.foot-legal {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.foot-legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(240,249,251,.38);
+  text-underline-offset: 4px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+
+.foot-legal a:hover,
+.foot-legal a:focus-visible {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+
 @media (max-width: 720px) {
   .nav-logo {
     width: 38px;
