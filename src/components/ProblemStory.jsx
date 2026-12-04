@@ -20,7 +20,9 @@ export default function ProblemStory() {
       <div className="grain" aria-hidden="true" />
       <header className="problems-head">
         <h2 id="problem-title" data-blur className="t-display">
-          {t('challenge.title')}
+          {t('challenge.titleBefore')}
+          <strong className="highlight">{t('challenge.titleHighlight')}</strong>
+          {t('challenge.titleAfter')}
         </h2>
       </header>
       <div className="problems-list">

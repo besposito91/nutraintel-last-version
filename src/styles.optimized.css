@@ -3100,6 +3100,20 @@ p strong {
   font-size: 14px;
 }
 
+/* Evidenziazioni editoriali dei nuovi titoli. */
+.problems-head .highlight,
+.vid-head .highlight {
+  padding: 0 .15em;
+  font-weight: 800;
+  border-radius: 50px;
+  background-image: linear-gradient(to right, rgb(255 175 104), rgb(253 209 88));
+  background-repeat: no-repeat;
+  background-size: 100% .4em;
+  background-position: 0 62%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 @media (max-width: 720px) {
   .nav-cta .btn {
     font-size: 10px;

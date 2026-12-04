@@ -16,7 +16,8 @@ export default function Video() {
       <div className="vid-head">
         <h2 id="vid-title" data-blur className="t-display">
           {t('video.titleBefore')}
-          <strong>{t('video.titleEmphasis')}</strong>
+          <strong className="highlight">{t('video.titleEmphasis')}</strong>
+          {t('video.titleAfter')}
         </h2>
       </div>
       <div className="vid-card" data-fade>

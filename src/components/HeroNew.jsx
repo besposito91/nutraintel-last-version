@@ -231,7 +231,11 @@ export default function Hero() {
         <p className="hero-tag">{t('hero.tag')}</p>
         <div className="hero-story">
           <h1 id="hero-title" className="hero-title">
-            <span className="hero-title-line">{t('hero.title')}</span>
+            <span className="hero-title-line">
+              {t('hero.titleBefore')}
+              <strong className="highlight">{t('hero.titleHighlight')}</strong>
+              {t('hero.titleAfter')}
+            </span>
           </h1>
           <div className="hero-story-side">
             <p>{t('hero.subtitle')}</p>
