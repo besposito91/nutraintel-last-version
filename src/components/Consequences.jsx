@@ -15,7 +15,7 @@ function ImpactLines({ strong, rest }) {
   return (
     <h3>
       {lines.map((line, index) => (
-        <span className={index === 0 ? 'is-strong' : ''} key={line}>
+        <span key={line}>
           {line}{index === lines.length - 1 ? '.' : ''}
         </span>
       ))}

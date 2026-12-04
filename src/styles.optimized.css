@@ -1036,10 +1036,6 @@ main{position:relative;background:
   display: block;
 }
 
-.consequence-columns .consequence-copy h3 .is-strong {
-  font-weight: 750;
-}
-
 .consequence-columns .consequence-eyebrow {
   width: fit-content;
   margin: 0 auto 0.55rem;
@@ -3110,18 +3106,6 @@ p strong {
   background-repeat: no-repeat;
   background-size: 100% .4em;
   background-position: 0 62%;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.problem-card-body h3 .highlight {
-  padding: 0 .11em;
-  font-weight: 800;
-  border-radius: 30px;
-  background-image: linear-gradient(to right, rgb(255 175 104), rgb(253 209 88));
-  background-repeat: no-repeat;
-  background-size: 100% .34em;
-  background-position: 0 66%;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
