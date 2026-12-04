@@ -231,23 +231,13 @@ export default function Hero() {
         <p className="hero-tag">{t('hero.tag')}</p>
         <div className="hero-story">
           <h1 id="hero-title" className="hero-title">
-            <span className="hero-title-line">{t('hero.titleLine1')}</span>
-            <span className="hero-title-line">
-              <span>{t('hero.titlePrefix')} </span>
-              <span className="highlight">{t('hero.titleHighlight')}</span>{' '}
-              <span>{t('hero.titleTail')}</span>
-            </span>
+            <span className="hero-title-line">{t('hero.title')}</span>
           </h1>
           <div className="hero-story-side">
-            <p>
-              {t('hero.subtitleBefore')}
-              <strong>{t('hero.subtitleEmphasis')}</strong>
-              {t('hero.subtitleBreak') && <br className="hero-subtitle-break" />}
-              {t('hero.subtitleAfter')}
-            </p>
+            <p>{t('hero.subtitle')}</p>
             <div className="btns">
               <a className="btn btn-dark" href="#prelancio">{t('hero.cta')}</a>
-              <a className="btn btn-line" href="#problema">
+              <a className="btn btn-line" href="#video">
                 {t('hero.discover')} <span className="discover-arrow" aria-hidden="true">↓</span>
               </a>
             </div>

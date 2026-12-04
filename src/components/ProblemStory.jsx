@@ -20,14 +20,8 @@ export default function ProblemStory() {
       <div className="grain" aria-hidden="true" />
       <header className="problems-head">
         <h2 id="problem-title" data-blur className="t-display">
-          {t('challenge.titleBefore')}
-          <strong className="highlight">{t('challenge.titleHighlight')}</strong>
+          {t('challenge.title')}
         </h2>
-        <p data-fade>
-          {t('challenge.introBefore')}
-          <strong>{t('challenge.introEmphasis')}</strong>
-          {t('challenge.introAfter')}
-        </p>
       </header>
       <div className="problems-list">
         {problems.map((item) => (

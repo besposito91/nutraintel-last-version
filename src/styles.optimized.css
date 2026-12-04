@@ -3078,6 +3078,55 @@ p strong {
   }
 }
 
+/* Aggiornamento tipografico dell'header/hero. */
+.nav-links {
+  font-size: 12px;
+}
+
+.nav-cta .btn,
+.hero-story-side .btn {
+  font-size: 13px;
+}
+
+.hero-title {
+  font-size: clamp(48px, 5.7vw, 94px);
+}
+
+.hero-story-side > p {
+  font-size: 32px !important;
+}
+
+.hero-hint {
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .nav-cta .btn {
+    font-size: 10px;
+  }
+
+  .hero-title {
+    font-size: clamp(32px, min(9.8vw, 6.6svh), 44px) !important;
+  }
+
+  .hero-tag {
+    font-size: 19px !important;
+  }
+
+  .hero-story-side > p {
+    font-size: clamp(16px, min(4.7vw, 2.9svh), 19px) !important;
+  }
+
+  .hero-story-side .btn {
+    font-size: 14px;
+  }
+
+  .hero-hint {
+    font-size: 12px;
+  }
+
+}
+
 /* Frecce dell'Ecosistema: visibili e interattive esclusivamente su desktop. */
 .ecosystem-desktop-controls {
   display: none;
