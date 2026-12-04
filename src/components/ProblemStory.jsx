@@ -30,10 +30,20 @@ export default function ProblemStory() {
           <article className="problem-card" key={item.title}>
             <div className="problem-card-image"><img src={item.image} alt={item.alt} loading="lazy" decoding="async" /></div>
             <div className="problem-card-body">
-              <h3>{item.title}</h3>
+              <h3>
+                {item.titleHighlight ? (
+                  <>
+                    {item.titleBefore}
+                    <strong className="highlight">{item.titleHighlight}</strong>
+                    {item.titleAfter}
+                  </>
+                ) : item.title}
+              </h3>
               <p>
                 {item.textBefore}
                 <strong>{item.textEmphasis}</strong>
+                  {item.textMiddle}
+                  {item.textEmphasis2 && <strong>{item.textEmphasis2}</strong>}
                 {item.textAfter}
               </p>
             </div>

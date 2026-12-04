@@ -3114,7 +3114,35 @@ p strong {
   box-decoration-break: clone;
 }
 
+.problem-card-body h3 .highlight {
+  padding: 0 .11em;
+  font-weight: 800;
+  border-radius: 30px;
+  background-image: linear-gradient(to right, rgb(255 175 104), rgb(253 209 88));
+  background-repeat: no-repeat;
+  background-size: 100% .34em;
+  background-position: 0 66%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Il messaggio professionista ora è una singola promessa, non un elenco. */
+.consequence-professional .consequence-copy-single h3 {
+  max-width: 22ch;
+  font-size: clamp(26px, 2vw, 38px);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.consequence-professional .consequence-copy-single h3 span {
+  align-items: flex-start;
+}
+
 @media (max-width: 720px) {
+  :root {
+    --mobile-paragraph-size: 18px;
+  }
+
   .nav-cta .btn {
     font-size: 10px;
   }
@@ -3128,7 +3156,7 @@ p strong {
   }
 
   .hero-story-side > p {
-    font-size: clamp(16px, min(4.7vw, 2.9svh), 19px) !important;
+    font-size: clamp(17px, min(4.9vw, 3svh), 20px) !important;
   }
 
   .hero-story-side .btn {
@@ -3139,6 +3167,37 @@ p strong {
     font-size: 12px;
   }
 
+  .split-problems .problem-card-body h3 {
+    font-size: 27px !important;
+  }
+
+  .solution-copy p,
+  .usecases-head p,
+  :root .usecases-card-head p.usecase-slide-description {
+    font-size: 16px !important;
+  }
+
+  .faq-item summary {
+    font-size: 17px !important;
+  }
+
+  .consequence-professional .consequence-copy-single h3 {
+    max-width: 22ch;
+    font-size: clamp(22px, 6.2vw, 27px) !important;
+    line-height: 1.12;
+  }
+
+  .consequence-professional .consequence-copy-single h3 span {
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+}
+
+@media (max-width: 360px) {
+  :root {
+    --mobile-paragraph-size: 17px;
+  }
 }
 
 /* Frecce dell'Ecosistema: visibili e interattive esclusivamente su desktop. */

@@ -112,7 +112,7 @@ export default function Consequences() {
             />
           </div>
 
-          <div className="consequence-copy">
+          <div className="consequence-copy consequence-copy-single">
             <span className="consequence-eyebrow">
               {t('impact.professionalEyebrow')}
             </span>
