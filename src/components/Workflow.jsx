@@ -53,6 +53,7 @@ function UsecaseScene({ caseItem, index, step }) {
   const distance = Math.abs(index - step);
   const shouldLoad = distance <= 1;
   const proximityClass = distance === 1 ? 'is-neighbor' : distance > 1 ? 'is-distant' : '';
+  const firstSlideClass = index === 0 ? 'is-first' : '';
 
   const markReady = (imageIndex) => {
     setLoaded((current) => {
@@ -65,7 +66,7 @@ function UsecaseScene({ caseItem, index, step }) {
 
   return (
     <div
-      className={`usecases-scene ${positionClass} ${proximityClass} ${ready ? 'is-ready' : 'is-loading'}`}
+      className={`usecases-scene ${firstSlideClass} ${positionClass} ${proximityClass} ${ready ? 'is-ready' : 'is-loading'}`}
       aria-hidden={!active}
     >
       <header className="usecases-card-head" aria-hidden="true">

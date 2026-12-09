@@ -3128,6 +3128,35 @@ p strong {
   content: none;
 }
 
+/* Prima slide usecases, baseline precedente per un eventuale ripristino:
+   desktop 100% x 90%, max min(810px, 52vw), translateY(-23%);
+   mobile 100% x 100%, max 100%, senza riduzione dedicata. */
+@media (min-width: 721px) {
+  .usecases-scene.is-first .usecase-composite {
+    width: 82% !important;
+    height: 78% !important;
+    max-width: min(660px, 39vw);
+    max-height: 78%;
+    object-fit: contain !important;
+    transform: translateY(-4%);
+  }
+}
+
+@media (max-width: 720px) {
+  .usecases-scene.is-first .usecase-composite-panel {
+    place-items: center;
+  }
+
+  .usecases-scene.is-first .usecase-composite {
+    width: 86% !important;
+    height: 86% !important;
+    max-width: 86%;
+    max-height: 86%;
+    object-fit: contain !important;
+    transform: none;
+  }
+}
+
 @media (max-width: 720px) {
   :root {
     --mobile-paragraph-size: 18px;
