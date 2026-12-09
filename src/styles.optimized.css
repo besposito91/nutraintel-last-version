@@ -3133,12 +3133,12 @@ p strong {
    mobile 100% x 100%, max 100%, senza riduzione dedicata. */
 @media (min-width: 721px) {
   .usecases-scene.is-first .usecase-composite {
-    width: 82% !important;
-    height: 78% !important;
-    max-width: min(660px, 39vw);
-    max-height: 78%;
+    width: 90% !important;
+    height: 85% !important;
+    max-width: min(750px, 60vw);
+    max-height: 88%;
     object-fit: contain !important;
-    transform: translateY(-4%);
+    transform: translateY(-12%);
   }
 }
 
@@ -3148,10 +3148,10 @@ p strong {
   }
 
   .usecases-scene.is-first .usecase-composite {
-    width: 86% !important;
-    height: 86% !important;
-    max-width: 86%;
-    max-height: 86%;
+    width: 89% !important;
+    height: 89% !important;
+    max-width: 90%;
+    max-height: 90%;
     object-fit: contain !important;
     transform: none;
   }
@@ -3216,6 +3216,14 @@ p strong {
 @media (max-width: 360px) {
   :root {
     --mobile-paragraph-size: 17px;
+  }
+}
+
+/* Telefoni stretti: la CTA della navbar conserva spazio interno sufficiente. */
+@media (max-width: 420px) {
+  .nav-cta .btn {
+    max-width: 150px;
+    padding-inline: 14px;
   }
 }
 
