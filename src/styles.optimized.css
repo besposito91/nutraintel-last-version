@@ -3339,8 +3339,26 @@ p strong {
 }
 
 @media (min-width: 721px) {
+  .solution-triangle-section {
+    margin-top: 0;
+  }
+
   .solution-stage {
     inset: clamp(128px, 19vh, 170px) 4vw clamp(40px, 6vh, 64px);
+  }
+
+  .solution-node-2 .solution-node-inner {
+    width: min(450px, 32vw, 54vh);
+  }
+
+  .solution-node.orbit-pos-1 {
+    left: 78%;
+    top: 26%;
+  }
+
+  .solution-node.orbit-pos-2 {
+    left: 79%;
+    top: 74%;
   }
 
   .ecosystem-controls {
