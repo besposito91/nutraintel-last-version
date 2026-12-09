@@ -12,6 +12,7 @@ export default function useHorizontalSwipe(
     threshold = 42,
     lockUntilComplete = false,
     navOffset = 54,
+    loop = false,
   } = {},
 ) {
   const [locked, setLockedState] = useState(false);
@@ -166,7 +167,9 @@ export default function useHorizontalSwipe(
       }
 
       const current = stepRef.current;
-      const next = clamp(current + direction, 0, slideCount - 1);
+      const next = loop
+        ? (current + direction + slideCount) % slideCount
+        : clamp(current + direction, 0, slideCount - 1);
       if (next === current) {
         consumed = true;
         return;
@@ -246,7 +249,7 @@ export default function useHorizontalSwipe(
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('scroll', onScroll);
     };
-  }, [lockUntilComplete, navOffset, ref, setStep, slideCount, threshold]);
+  }, [lockUntilComplete, loop, navOffset, ref, setStep, slideCount, threshold]);
 
   return locked;
 }

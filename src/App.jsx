@@ -65,16 +65,18 @@ export default function App() {
 
     const navigateTo = (event) => {
       const target = event.detail?.target;
+      const immediate = event.detail?.immediate === true;
       if (!Number.isFinite(target)) return;
       window.dispatchEvent(new CustomEvent('nutraintel:navigation-start', { detail: { target } }));
       if (lenis) {
         lenis.scrollTo(target, {
-          duration: .9,
+          immediate,
+          duration: immediate ? 0 : .9,
           easing: (value) => 1 - Math.pow(1 - value, 3),
           onComplete: () => window.dispatchEvent(new CustomEvent('nutraintel:scroll-settled', { detail: { target } })),
         });
       } else {
-        window.scrollTo({ top: target, behavior: 'smooth' });
+        window.scrollTo({ top: target, behavior: immediate ? 'auto' : 'smooth' });
       }
     };
     window.addEventListener('nutraintel:scroll-to', navigateTo);

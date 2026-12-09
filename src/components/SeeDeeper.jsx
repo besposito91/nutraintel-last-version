@@ -19,6 +19,7 @@ export default function SeeDeeper() {
   useSlideGestureSnap(ref, stages.length, 0, { desktopOnly: true });
   useHorizontalSwipe(ref, step, setStep, stages.length, {
     lockUntilComplete: false,
+    loop: true,
   });
 
   useLayoutEffect(() => {
@@ -76,6 +77,10 @@ export default function SeeDeeper() {
     if (!section) return;
 
     const targetStep = (step + direction + stages.length) % stages.length;
+    const wraps = (
+      (direction > 0 && step === stages.length - 1)
+      || (direction < 0 && step === 0)
+    );
     setStep(targetStep);
 
     if (window.matchMedia('(max-width: 720px)').matches) return;
@@ -86,7 +91,7 @@ export default function SeeDeeper() {
     const target = sectionTop + scrollRange * ((targetStep + .5) / stages.length);
 
     window.dispatchEvent(new CustomEvent('nutraintel:scroll-to', {
-      detail: { target },
+      detail: { target, immediate: wraps },
     }));
   };
 
@@ -95,6 +100,14 @@ export default function SeeDeeper() {
       <div className="solution-sticky">
         <div className="mesh mesh-soft" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="grain" aria-hidden="true" />
+        <div className="ecosystem-copy-grid">
+          {stages.map((item, index) => (
+            <article className="ecosystem-copy-item" key={item.n}>
+              <h3><span>{index + 1}.</span> {item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
         <div className="solution-stage">
           <div className="solution-orbit">
             <svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="30" rx="46" ry="24" /></svg>
@@ -114,14 +127,6 @@ export default function SeeDeeper() {
               </figure>
             ))}
           </div>
-        </div>
-        <div className="ecosystem-copy-grid">
-          {stages.map((item, index) => (
-            <article className="ecosystem-copy-item" key={item.n}>
-              <h3><span>{index + 1}.</span> {item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
         </div>
         <nav className="ecosystem-controls" aria-label="Navigazione ecosistema">
           <button

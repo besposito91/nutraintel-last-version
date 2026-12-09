@@ -3239,20 +3239,25 @@ p strong {
 }
 
 /* Ecosistema: i testi restano fissi; frecce e gesture cambiano solo i device. */
+.solution-triangle-section {
+  margin-top: -28px;
+}
+
 .ecosystem-copy-grid {
   position: absolute;
   z-index: 11;
   right: var(--pad);
-  bottom: clamp(24px, 3.5vh, 42px);
+  top: clamp(10px, 1.8vh, 20px);
+  bottom: auto;
   left: var(--pad);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(18px, 2.4vw, 38px);
-  padding: clamp(18px, 2vw, 28px);
-  border: 1px solid rgba(5, 44, 67, .12);
-  border-radius: 22px;
-  background: rgba(246, 252, 252, .9);
-  box-shadow: 0 18px 48px rgba(5, 44, 67, .1);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .ecosystem-copy-item {
@@ -3335,15 +3340,15 @@ p strong {
 
 @media (min-width: 721px) {
   .solution-stage {
-    inset: clamp(50px, 7vh, 76px) 4vw clamp(178px, 22vh, 220px);
+    inset: clamp(128px, 19vh, 170px) 4vw clamp(40px, 6vh, 64px);
   }
 
   .ecosystem-controls {
-    top: 42%;
+    top: 56%;
   }
 
   .solution-progress {
-    bottom: clamp(152px, 19vh, 190px);
+    bottom: clamp(16px, 2.6vh, 28px);
   }
 
   /* Gli stessi expanding dots usati su mobile, mantenuti orizzontali nei
@@ -3382,15 +3387,16 @@ p strong {
   .solution-triangle-section {
     height: max(calc(100svh - 54px), 720px) !important;
     min-height: 720px !important;
+    margin-top: -45px !important;
   }
 
   .solution-sticky {
-    grid-template-rows: minmax(300px, 45svh) auto;
+    grid-template-rows: auto minmax(300px, 1fr);
     padding: 0 var(--mobile-outer-gutter) 30px;
   }
 
   .solution-stage {
-    grid-row: 1;
+    grid-row: 2;
   }
 
   .solution-node.orbit-pos-0 {
@@ -3399,15 +3405,20 @@ p strong {
 
   .ecosystem-copy-grid {
     position: relative;
-    grid-row: 2;
+    grid-row: 1;
     right: auto;
+    top: auto;
     bottom: auto;
     left: auto;
     width: 100%;
     gap: 0;
-    padding: 8px 14px;
+    margin-top: clamp(10px, 2svh, 20px);
+    padding: 0;
     grid-template-columns: 1fr;
-    border-radius: 18px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   .ecosystem-copy-item {
@@ -3431,7 +3442,7 @@ p strong {
   }
 
   .ecosystem-controls {
-    top: clamp(140px, 22svh, 180px);
+    top: 70%;
     right: 12px;
     left: 12px;
   }
