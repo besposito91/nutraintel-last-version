@@ -51,11 +51,6 @@ export default function ProblemStory() {
            <strong className="highlight">{t('challenge.answerTitleHighlight')}</strong>
            {t('challenge.answerTitleAfter')}
          </h3>
-         <p>
-           {t('challenge.answerTextBefore')}
-           <strong>{t('challenge.answerTextEmphasis')}</strong>
-           {t('challenge.answerTextAfter')}
-         </p>
       </div>
     </section>
     </>
