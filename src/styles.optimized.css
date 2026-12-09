@@ -3237,66 +3237,112 @@ p strong {
   }
 }
 
-/* Frecce dell'Ecosistema: visibili e interattive esclusivamente su desktop. */
-.ecosystem-desktop-controls {
-  display: none;
+/* Ecosistema: i testi restano fissi; frecce e gesture cambiano solo i device. */
+.ecosystem-copy-grid {
+  position: absolute;
+  z-index: 11;
+  right: var(--pad);
+  bottom: clamp(24px, 3.5vh, 42px);
+  left: var(--pad);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 38px);
+  padding: clamp(18px, 2vw, 28px);
+  border: 1px solid rgba(5, 44, 67, .12);
+  border-radius: 22px;
+  background: rgba(246, 252, 252, .9);
+  box-shadow: 0 18px 48px rgba(5, 44, 67, .1);
+}
+
+.ecosystem-copy-item {
+  min-width: 0;
+}
+
+.ecosystem-copy-item + .ecosystem-copy-item {
+  padding-left: clamp(18px, 2.4vw, 38px);
+  border-left: 1px solid rgba(5, 44, 67, .12);
+}
+
+.ecosystem-copy-item h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(18px, 1.35vw, 23px);
+  font-weight: 720;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+
+.ecosystem-copy-item h3 span {
+  color: var(--green);
+}
+
+.ecosystem-copy-item p {
+  margin: 10px 0 0;
+  color: #1f455c;
+  font-size: clamp(14px, 1vw, 17px);
+  line-height: 1.42;
+}
+
+.ecosystem-controls {
+  position: absolute;
+  z-index: 12;
+  right: clamp(20px, 3.2vw, 62px);
+  left: clamp(20px, 3.2vw, 62px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.ecosystem-arrow {
+  width: clamp(48px, 3.7vw, 60px);
+  height: clamp(48px, 3.7vw, 60px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(5, 44, 67, .2);
+  border-radius: 50%;
+  background: rgba(246, 252, 252, .92);
+  color: #052c43;
+  box-shadow: 0 12px 32px rgba(5, 44, 67, .16);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ecosystem-arrow svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ecosystem-arrow:hover {
+  background: #fff;
+  box-shadow: 0 15px 38px rgba(5, 44, 67, .22);
+  transform: scale(1.07);
+}
+
+.ecosystem-arrow:focus-visible {
+  outline: 3px solid rgba(19, 177, 171, .42);
+  outline-offset: 4px;
 }
 
 @media (min-width: 721px) {
-  .ecosystem-desktop-controls {
-    position: absolute;
-    z-index: 12;
-    top: 50%;
-    right: clamp(20px, 3.2vw, 62px);
-    left: clamp(20px, 3.2vw, 62px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    pointer-events: none;
-    transform: translateY(-50%);
+  .solution-stage {
+    inset: clamp(50px, 7vh, 76px) 4vw clamp(178px, 22vh, 220px);
   }
 
-  .ecosystem-arrow {
-    width: clamp(48px, 3.7vw, 60px);
-    height: clamp(48px, 3.7vw, 60px);
-    display: grid;
-    place-items: center;
-    padding: 0;
-    border: 1px solid rgba(5, 44, 67, .2);
-    border-radius: 50%;
-    background: rgba(246, 252, 252, .88);
-    color: #052c43;
-    box-shadow: 0 12px 32px rgba(5, 44, 67, .16);
-    backdrop-filter: blur(10px);
-    cursor: pointer;
-    pointer-events: auto;
-    transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+  .ecosystem-controls {
+    top: 42%;
   }
 
-  .ecosystem-arrow svg {
-    width: 25px;
-    height: 25px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .ecosystem-arrow:hover:not(:disabled) {
-    background: #fff;
-    box-shadow: 0 15px 38px rgba(5, 44, 67, .22);
-    transform: scale(1.07);
-  }
-
-  .ecosystem-arrow:focus-visible {
-    outline: 3px solid rgba(19, 177, 171, .42);
-    outline-offset: 4px;
-  }
-
-  .ecosystem-arrow:disabled {
-    opacity: .28;
-    cursor: default;
+  .solution-progress {
+    bottom: clamp(152px, 19vh, 190px);
   }
 
   /* Gli stessi expanding dots usati su mobile, mantenuti orizzontali nei
@@ -3329,5 +3375,82 @@ p strong {
     background: linear-gradient(90deg, var(--green), var(--sky));
     box-shadow: 0 4px 12px rgba(5, 83, 108, .2);
   }
+}
 
+@media (max-width: 720px) {
+  .solution-triangle-section {
+    height: max(calc(100svh - 54px), 720px) !important;
+    min-height: 720px !important;
+  }
+
+  .solution-sticky {
+    grid-template-rows: minmax(300px, 45svh) auto;
+    padding: 0 var(--mobile-outer-gutter) 30px;
+  }
+
+  .solution-stage {
+    grid-row: 1;
+  }
+
+  .solution-node.orbit-pos-0 {
+    top: 54%;
+  }
+
+  .ecosystem-copy-grid {
+    position: relative;
+    grid-row: 2;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    gap: 0;
+    padding: 8px 14px;
+    grid-template-columns: 1fr;
+    border-radius: 18px;
+  }
+
+  .ecosystem-copy-item {
+    padding: 10px 0;
+  }
+
+  .ecosystem-copy-item + .ecosystem-copy-item {
+    padding-left: 0;
+    border-top: 1px solid rgba(5, 44, 67, .12);
+    border-left: 0;
+  }
+
+  .ecosystem-copy-item h3 {
+    font-size: 17px;
+  }
+
+  .ecosystem-copy-item p {
+    margin-top: 5px;
+    font-size: 14px;
+    line-height: 1.32;
+  }
+
+  .ecosystem-controls {
+    top: clamp(140px, 22svh, 180px);
+    right: 12px;
+    left: 12px;
+  }
+
+  .ecosystem-arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+  .ecosystem-arrow svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .solution-progress {
+    top: auto;
+    right: auto;
+    bottom: 8px;
+    left: 50%;
+    flex-direction: row;
+    translate: -50% 0;
+  }
 }

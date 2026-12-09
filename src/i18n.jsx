@@ -16,9 +16,9 @@ const messages = {
       answerKicker: 'La soluzione NutraIntel', answerTitle: 'Dalla bilancia NutraIntel al tuo portale.', answerTitleBefore: 'Dalla bilancia ', answerTitleHighlight: 'NutraIntel', answerTitleAfter: ' al tuo portale.', answerText: 'Quando i due punti si ritrovano, dati e relazione tornano a muoversi insieme.', answerTextBefore: 'Quando i due punti si ritrovano, ', answerTextEmphasis: 'dati e relazione tornano a muoversi insieme', answerTextAfter: '.', answerLink: 'Guarda la connessione',
     },
     ecosystem: { stages: [
-      { title: 'Bilancia connessa', text: 'Il paziente effettua le misurazioni attraverso la bilancia intelligente.', textBefore: 'Il paziente ', textEmphasis: 'effettua le misurazioni', textAfter: ' attraverso la bilancia intelligente.' },
-      { title: 'Portale professionale', text: 'Il professionista monitora i dati del paziente e organizza il suo lavoro.', textBefore: 'Il professionista ', textEmphasis: 'monitora i dati del paziente', textAfter: ' e organizza il suo lavoro.' },
-      { title: 'App paziente', text: 'Il paziente visualizza le proprie misurazioni, segue l’andamento dei dati nel tempo e aggiorna le sue abitudini.', textBefore: 'Il paziente ', textEmphasis: 'visualizza le proprie misurazioni', textAfter: ', segue l’andamento dei dati nel tempo e aggiorna le sue abitudini.' },
+      { title: 'Bilancia', text: 'Il paziente si misura a casa con la bilancia connessa.' },
+      { title: 'App del paziente', text: 'La bilancia invia le misurazioni all’app via Bluetooth. Il paziente le vede sul telefono.' },
+      { title: 'Portale del professionista', text: 'Dal tuo portale consulti lo storico del paziente e confronti le misurazioni prima del controllo.' },
     ] },
     usecases: {
       cases: [

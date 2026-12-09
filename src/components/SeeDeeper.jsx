@@ -11,9 +11,9 @@ export default function SeeDeeper() {
   const { t } = useLanguage();
   const stages = t('ecosystem.stages').map((item, index) => ({ ...item, n: `0${index + 1}` }));
   const nodes = [
-    { key: 'scale', label: stages[0].title, src: './images/ecosystem/scale.webp', width: 1000, height: 667 },
-    { key: 'portal', label: stages[1].title, src: './images/ecosystem/portal.webp', width: 1600, height: 1600 },
-    { key: 'app', label: stages[2].title, src: './images/ecosystem/app.webp?v=20261123', width: 1600, height: 1600 },
+    { key: 'scale', stageIndex: 0, label: stages[0].title, src: './images/ecosystem/scale.webp', width: 1000, height: 667 },
+    { key: 'portal', stageIndex: 2, label: stages[2].title, src: './images/ecosystem/portal.webp', width: 1600, height: 1600 },
+    { key: 'app', stageIndex: 1, label: stages[1].title, src: './images/ecosystem/app.webp?v=20261123', width: 1600, height: 1600 },
   ];
 
   useSlideGestureSnap(ref, stages.length, 0, { desktopOnly: true });
@@ -71,40 +71,35 @@ export default function SeeDeeper() {
     return () => ctx.revert();
   }, [stages.length]);
 
-  const goToStep = (nextStep) => {
+  const goToStep = (direction) => {
     const section = ref.current;
-    if (!section || window.matchMedia('(max-width: 720px)').matches) return;
+    if (!section) return;
 
-    const targetStep = Math.min(stages.length - 1, Math.max(0, nextStep));
+    const targetStep = (step + direction + stages.length) % stages.length;
+    setStep(targetStep);
+
+    if (window.matchMedia('(max-width: 720px)').matches) return;
+
     const rect = section.getBoundingClientRect();
     const sectionTop = window.scrollY + rect.top;
     const scrollRange = Math.max(1, section.offsetHeight - window.innerHeight);
     const target = sectionTop + scrollRange * ((targetStep + .5) / stages.length);
 
-    setStep(targetStep);
     window.dispatchEvent(new CustomEvent('nutraintel:scroll-to', {
       detail: { target },
     }));
   };
 
   return (
-    <section className="solution-triangle-section" id="ecosistema" ref={ref} aria-labelledby="solution-title" data-section="2">
+    <section className="solution-triangle-section" id="ecosistema" ref={ref} aria-label="Ecosistema NutraIntel" data-section="2">
       <div className="solution-sticky">
         <div className="mesh mesh-soft" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="grain" aria-hidden="true" />
-        <header className="solution-copy" aria-live="polite">
-          <h2 id="solution-title">{stages[step].title}</h2>
-          <p>
-            {stages[step].textBefore}
-            <strong>{stages[step].textEmphasis}</strong>
-            {stages[step].textAfter}
-          </p>
-        </header>
         <div className="solution-stage">
           <div className="solution-orbit">
             <svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="30" rx="46" ry="24" /></svg>
             {nodes.map((node, index) => (
-              <figure key={node.key} aria-label={node.label} className={`solution-node solution-node-${index} orbit-pos-${(index - step + nodes.length) % nodes.length} ${step === index ? 'active' : ''}`}>
+              <figure key={node.key} aria-label={node.label} className={`solution-node solution-node-${index} orbit-pos-${(node.stageIndex - step + nodes.length) % nodes.length} ${step === node.stageIndex ? 'active' : ''}`}>
                 <div className="solution-node-inner">
                   <img
                     className={`ecosystem-product ecosystem-${node.key}`}
@@ -120,13 +115,20 @@ export default function SeeDeeper() {
             ))}
           </div>
         </div>
-        <nav className="ecosystem-desktop-controls" aria-label="Navigazione ecosistema">
+        <div className="ecosystem-copy-grid">
+          {stages.map((item, index) => (
+            <article className="ecosystem-copy-item" key={item.n}>
+              <h3><span>{index + 1}.</span> {item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <nav className="ecosystem-controls" aria-label="Navigazione ecosistema">
           <button
             type="button"
             className="ecosystem-arrow ecosystem-arrow-prev"
-            onClick={() => goToStep(step - 1)}
+            onClick={() => goToStep(-1)}
             aria-label="Slide precedente dell'ecosistema"
-            disabled={step === 0}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M14.5 5 7.5 12l7 7" />
@@ -136,9 +138,8 @@ export default function SeeDeeper() {
           <button
             type="button"
             className="ecosystem-arrow ecosystem-arrow-next"
-            onClick={() => goToStep(step + 1)}
+            onClick={() => goToStep(1)}
             aria-label="Slide successiva dell'ecosistema"
-            disabled={step === stages.length - 1}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="m9.5 5 7 7-7 7" />
