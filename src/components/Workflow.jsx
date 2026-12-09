@@ -164,7 +164,11 @@ export default function Workflow() {
     >
       <div className="usecases-sticky">
 
-        <header key={step} className="usecases-head usecases-head-animated" aria-live="polite">
+        <header
+          key={step}
+          className={`usecases-head usecases-head-animated ${step === 0 ? 'is-first' : ''}`}
+          aria-live="polite"
+        >
           <h2 id="usecase-title">
             {item.titleBefore}
             <strong>{item.titleEmphasis}</strong>
