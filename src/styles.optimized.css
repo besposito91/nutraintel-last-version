@@ -3120,6 +3120,12 @@ p strong {
 
 .consequence-professional .consequence-copy-single h3 span {
   align-items: flex-start;
+  gap: 0;
+}
+
+/* Il messaggio del professionista è una promessa singola, senza spunta. */
+.consequence-professional .consequence-copy h3 span::before {
+  content: none;
 }
 
 @media (max-width: 720px) {
