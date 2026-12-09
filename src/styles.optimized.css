@@ -3129,6 +3129,15 @@ p strong {
 }
 
 @media (min-width: 721px) {
+  .usecases-scene.is-first .usecase-composite {
+    width: 85% !important;
+    height: 75% !important;
+    max-width: min(730px, 37vw);
+    transform: translateY(-23%);
+  }
+}
+
+@media (min-width: 721px) {
   .usecases-head.is-first h2 {
     max-width: none;
   }
