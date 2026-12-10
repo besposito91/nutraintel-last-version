@@ -2567,7 +2567,7 @@ p strong {
   }
 
   .consequences-head .t-display {
-    font-size: clamp(27px, 8vw, 32px) !important;
+    font-size: clamp(30px, 8.6vw, 35px) !important;
     line-height: 1.02;
   }
 
@@ -2587,11 +2587,11 @@ p strong {
 
   .consequence-columns .consequence-eyebrow {
     margin-bottom: 5px;
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .consequence-columns .consequence-copy h3 {
-    font-size: clamp(20px, 6vw, 24px) !important;
+    font-size: clamp(22px, 6.4vw, 27px) !important;
   }
 }
 
@@ -3213,7 +3213,7 @@ p strong {
 
   .consequence-professional .consequence-copy-single h3 {
     max-width: 22ch;
-    font-size: clamp(22px, 6.2vw, 27px) !important;
+    font-size: clamp(24px, 6.7vw, 29px) !important;
     line-height: 1.12;
   }
 

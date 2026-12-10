@@ -107,7 +107,7 @@ export default function Consequences() {
         <article className="consequence-card consequence-professional">
           <div className="consequence-image">
             <HumanCutout
-              src="./images/cutouts/nutritionist-computer.webp"
+              src="./images/cutouts/professional-measurements.webp"
               alt={t('impact.professionalAlt')}
             />
           </div>
