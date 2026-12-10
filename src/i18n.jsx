@@ -23,11 +23,11 @@ const messages = {
     usecases: {
       cases: [
         { title: 'Al controllo, conta l’andamento. Non solo l’ultimo valore.', titleBefore: 'Al controllo, conta ', titleEmphasis: 'l’andamento', titleAfter: '. Non solo l’ultimo valore.', description: 'Apri lo storico e confronta le misurazioni raccolte dall’ultima visita. Così puoi discutere con il paziente cosa è cambiato e decidere come proseguire.' },
-        { title: 'Anche un’assenza può diventare un segnale.', titleBefore: 'Anche un’assenza può diventare un ', titleEmphasis: 'segnale', titleAfter: '.', description: 'Il professionista individua l’interruzione e riapre il contatto con il paziente.' },
-        { title: 'Il prossimo incontro è già parte del percorso.', titleBefore: 'Il prossimo incontro è già parte del ', titleEmphasis: 'percorso', titleAfter: '.', description: 'L’appuntamento fissato dal portale arriva al paziente con le stesse informazioni.' },
-        { title: 'Le informazioni importanti non vanno perse.', titleBefore: 'Le informazioni importanti ', titleEmphasis: 'non vanno perse', titleAfter: '.', description: 'Il documento caricato dal paziente è disponibile al professionista nel suo spazio di lavoro.' },
-        { title: 'Il progresso diventa incoraggiamento.', titleBefore: 'Il progresso diventa ', titleEmphasis: 'incoraggiamento', titleAfter: '.', description: 'Il professionista offre un servizio di alto livello monitorando i trend e restituendo al paziente una presenza concreta' },
-        { title: 'Anche la quotidianità entra nel percorso.', titleBefore: 'Anche la ', titleEmphasis: 'quotidianità', titleAfter: ' entra nel percorso.', description: 'Una foto del diario alimentare diventa un’informazione organizzata e consultabile.' },
+        { title: 'Anche un’assenza può diventare un segnale.', titleBefore: 'Anche un’assenza può diventare un ', titleEmphasis: 'segnale', titleAfter: '.', description: 'Individui l’interruzione grazie agli alert specifici e riapri il contatto con il paziente.' },
+        { title: 'Il prossimo incontro è già parte del percorso.', titleBefore: 'Il prossimo incontro è già parte del ', titleEmphasis: 'percorso', titleAfter: '.', description: 'L’appuntamento che fissi dal portale arriva al paziente all’App del paziente con le stesse informazioni.' },
+        { title: 'Le informazioni importanti non vanno perse.', titleBefore: 'Le informazioni importanti ', titleEmphasis: 'non vanno perse', titleAfter: '.', description: 'Il documento caricato dal paziente è disponibile nel tuo spazio di lavoro del portale.' },
+        { title: 'Il progresso diventa incoraggiamento.', titleBefore: 'Il progresso diventa ', titleEmphasis: 'incoraggiamento', titleAfter: '.', description: 'Offri un servizio di alto livello monitorando i trend e restituendo al paziente una presenza concreta e continua.' },
+        { title: 'Anche la quotidianità entra nel percorso.', titleBefore: 'Anche la ', titleEmphasis: 'quotidianità', titleAfter: ' entra nel percorso.', description: 'Una foto del diario alimentare del paziente caricata via App diventa un’informazione organizzata e consultabile nel tuo spazio di lavoro del portale.' },
       ],
       professionalAlt: 'Il professionista consulta il percorso del paziente.', patientAlt: 'Il paziente partecipa al proprio percorso nutrizionale.',
       panels: {
