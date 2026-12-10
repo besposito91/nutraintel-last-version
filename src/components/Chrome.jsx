@@ -50,10 +50,10 @@ export function Footer() {
         </nav>
         <div className="foot-actions">
           <div className="foot-socials">
-            <a className="foot-social foot-instagram" href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label={t('footer.instagram')}>
+            <a className="foot-social foot-instagram" href="https://www.instagram.com/nutraintel/" target="_blank" rel="noreferrer" aria-label={t('footer.instagram')}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" /></svg>
             </a>
-            <a className="foot-social foot-social-mobile" href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
+            <a className="foot-social foot-social-mobile" href="https://www.facebook.com/profile.php?id=61597594012435" target="_blank" rel="noreferrer" aria-label="Facebook">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v5h4v-5h3l1-4h-4V9c0-.7.3-1 1-1Z" /></svg>
             </a>
             <a className="foot-social foot-social-mobile" href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
