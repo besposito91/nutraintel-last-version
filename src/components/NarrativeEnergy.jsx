@@ -723,12 +723,9 @@ export default function NarrativeEnergy() {
       });
 
       const initialMarkerCall = gsap.delayedCall(.2, () => {
+        if (compactMotion) return;
         const rect = usecases.getBoundingClientRect();
         if (!usecaseTrigger.isActive && !(rect.top <= 1 && rect.bottom > 0)) return;
-        if (compactMotion) {
-          setMobileIntermediateSphere();
-          return;
-        }
         const point = usecasePoint();
         gsap.set(core, { autoAlpha: usecaseSphereOpacity, scale: usecaseSphereScale(), x: point.x, y: point.y, rotation: 305 });
       });
@@ -876,6 +873,84 @@ export default function NarrativeEnergy() {
       }
 
       /*
+       * Mobile lower chapters use one geometry-driven renderer. Previously the
+       * entry timeline, the steady Use-case trigger and the Consequences
+       * timeline could all write scale/y in the same frame, producing the
+       * small -> large -> small jump visible near the section boundary.
+       */
+      const renderMobileLowerState = () => {
+        if (!compactMotion) return false;
+
+        const viewportHeight = Math.max(1, innerHeight);
+        const consequenceRect = consequences.getBoundingClientRect();
+
+        if (consequenceRect.top < viewportHeight) {
+          const progress = clamp(0, 1, (viewportHeight - consequenceRect.top) / (viewportHeight * .92));
+          const firstGrowth = smooth(0, .32, progress);
+          const viewportGrowth = smooth(.32, .82, progress);
+          const fillProgress = smooth(.86, 1, progress);
+          const firstScale = mix(usecaseSphereScale(), .68, firstGrowth);
+          const sphereScale = progress < .32
+            ? firstScale
+            : mix(.68, expandedScale(), viewportGrowth);
+          const firstOpacity = mix(usecaseSphereOpacity, .48, firstGrowth);
+          const sphereOpacity = progress < .32
+            ? firstOpacity
+            : mix(.48, 1, viewportGrowth);
+          const ringProgress = clamp(0, 1, (progress - .12) / .58);
+          const ringOpacity = Math.sin(Math.PI * ringProgress) * .42;
+
+          root.classList.add('is-closing');
+          gsap.set([logo, fracture], { autoAlpha: 0 });
+          gsap.set(particles, { autoAlpha: 0 });
+          gsap.set(core, {
+            x: 0,
+            y: mix(usecasePoint().y, 0, smooth(0, .30, progress)),
+            scale: sphereScale,
+            autoAlpha: sphereOpacity * (1 - fillProgress),
+            rotation: mix(305, 352, smooth(0, 1, progress)),
+            force3D: false,
+          });
+          gsap.set(rings, {
+            autoAlpha: ringOpacity,
+            scale: mix(.72, 1.72, ringProgress),
+          });
+          gsap.set(mobileBackdrop, { opacity: fillProgress });
+          return true;
+        }
+
+        root.classList.remove('is-closing');
+        const usecaseRect = usecases.getBoundingClientRect();
+        if (usecaseRect.top < viewportHeight * .98 && usecaseRect.bottom > 0) {
+          const progress = clamp(0, 1, (viewportHeight - usecaseRect.top) / viewportHeight);
+          const eased = gsap.parseEase('sine.inOut')(progress);
+
+          gsap.set([logo, fracture, rings], { autoAlpha: 0 });
+          gsap.set(particles, { autoAlpha: 0 });
+          gsap.set(core, {
+            x: 0,
+            y: mix(0, usecasePoint().y, eased),
+            scale: mix(ecosystemScale(), usecaseSphereScale(), eased),
+            autoAlpha: mix(.14, usecaseSphereOpacity, eased),
+            rotation: mix(246, 305, eased),
+            force3D: false,
+          });
+          gsap.set(mobileBackdrop, { opacity: 0 });
+          return true;
+        }
+
+        return false;
+      };
+
+      if (compactMotion) {
+        // The deterministic renderer above is the sole writer for these two
+        // chapter transitions on mobile. Desktop timelines remain untouched.
+        usecaseEntryTrigger.disable(false);
+        usecaseTrigger.disable(false);
+        consequenceTimeline.scrollTrigger?.disable(false);
+      }
+
+      /*
        * A browser refresh can restore the scroll position before images,
        * fonts and ScrollTrigger have finished measuring the document. Since
        * every chapter controls the same fixed sphere, the last refresh
@@ -914,6 +989,8 @@ export default function NarrativeEnergy() {
           renderHero(0);
           return;
         }
+
+        if (renderMobileLowerState()) return;
 
         const consequenceRect = consequences.getBoundingClientRect();
         if (consequenceRect.top < innerHeight * .98) {
