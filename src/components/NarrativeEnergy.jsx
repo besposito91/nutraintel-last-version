@@ -556,20 +556,26 @@ export default function NarrativeEnergy() {
         x: 0,
         y: innerHeight * (compactMotion ? .1 : .12),
       });
-      const usecaseSphereScale = () => compactMotion ? .075 : .05;
-      // Mobile: the travelling sphere dissolves completely once it reaches
-      // the centre of the use-case carousel. Desktop keeps its current marker.
-      const usecaseSphereOpacity = compactMotion ? 0 : .36;
+      const usecaseSphereScale = () => compactMotion ? .18 : .05;
+      // Mobile keeps a small, quiet marker through the Use-case carousel. It
+      // grows into the full background only when Consequences actually enters.
+      const usecaseSphereOpacity = compactMotion ? .16 : .36;
       const usecaseEntryOpacity = (progress) => (
         gsap.utils.interpolate(.14, usecaseSphereOpacity, progress)
       );
 
       const placeUsecaseEntry = (progress) => {
         if (compactMotion) {
-          // This chapter is intentionally a steady, faint backdrop on mobile.
-          // Re-invalidating its tween during a reverse swipe could capture a
-          // shrinking scale from the previous chapter and enlarge it again.
-          setMobileIntermediateSphere();
+          const end = usecasePoint();
+          const eased = gsap.parseEase('sine.inOut')(progress);
+          gsap.set(core, { force3D: false });
+          setX(0);
+          setY(gsap.utils.interpolate(0, end.y, eased));
+          setRotation(gsap.utils.interpolate(246, 305, eased));
+          setScale(gsap.utils.interpolate(ecosystemScale(), usecaseSphereScale(), eased));
+          setOpacity(usecaseEntryOpacity(progress));
+          gsap.set(mobileBackdrop, { opacity: 0 });
+          core.style.visibility = 'inherit';
           return;
         }
         const end = usecasePoint();
@@ -588,15 +594,17 @@ export default function NarrativeEnergy() {
         gsap.set(core, { force3D: !active });
       };
 
-      // Mobile keeps one restrained sphere behind both Ecosystem and every
-      // Use-case card.  The full-viewport fill belongs only to Consequences.
+      // Once the Ecosystem has left the viewport, Mobile keeps only a small,
+      // restrained sphere through the Use-case cards. The full-viewport fill
+      // belongs exclusively to Consequences.
       const setMobileIntermediateSphere = () => {
+        const point = usecasePoint();
         gsap.set(core, {
-          x: 0,
-          y: 0,
-          scale: ecosystemScale(),
-          autoAlpha: .14,
-          rotation: 246,
+          x: point.x,
+          y: point.y,
+          scale: usecaseSphereScale(),
+          autoAlpha: usecaseSphereOpacity,
+          rotation: 305,
           force3D: false,
         });
         gsap.set(mobileBackdrop, { opacity: 0 });
@@ -620,8 +628,8 @@ export default function NarrativeEnergy() {
       });
 
       if (compactMotion) {
-        // Preserve the Ecosystem state while Use cases enters.  There is no
-        // expansion here: cards stay readable over the large, faint sphere.
+        // Shrink continuously while leaving Ecosystem. The resulting small
+        // marker remains stable behind the Use-case cards in both directions.
         usecaseEntryTimeline
           .fromTo(core, {
             x: 0,
@@ -632,13 +640,13 @@ export default function NarrativeEnergy() {
             force3D: false,
           }, {
             x: 0,
-            y: 0,
-            scale: ecosystemScale,
-            autoAlpha: .14,
-            rotation: 246,
+            y: () => usecasePoint().y,
+            scale: usecaseSphereScale,
+            autoAlpha: usecaseSphereOpacity,
+            rotation: 305,
             force3D: false,
             duration: 1,
-            ease: 'none',
+            ease: 'sine.inOut',
             immediateRender: false,
           }, 0)
           .fromTo(mobileBackdrop, {
@@ -783,10 +791,10 @@ export default function NarrativeEnergy() {
         consequenceTimeline
           .fromTo(core, {
             x: 0,
-            y: 0,
-            scale: ecosystemScale,
-            autoAlpha: .14,
-            rotation: 246,
+            y: () => usecasePoint().y,
+            scale: usecaseSphereScale,
+            autoAlpha: usecaseSphereOpacity,
+            rotation: 305,
             force3D: false,
           }, {
             x: 0,
