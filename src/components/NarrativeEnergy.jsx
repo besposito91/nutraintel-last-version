@@ -799,14 +799,23 @@ export default function NarrativeEnergy() {
           }, {
             x: 0,
             y: 0,
-            scale: expandedScale,
-            autoAlpha: 1,
-            rotation: 332,
+            scale: .68,
+            autoAlpha: .48,
+            rotation: 326,
             force3D: false,
-            duration: .86,
-            ease: 'power2.inOut',
+            duration: .34,
+            ease: 'sine.out',
             immediateRender: false,
           }, 0)
+          // Prima diventa chiaramente una sfera grande; solo nel secondo
+          // tratto raggiunge i bordi del viewport e si trasforma in fondale.
+          .to(core, {
+            scale: expandedScale,
+            autoAlpha: 1,
+            rotation: 352,
+            duration: .66,
+            ease: 'power1.inOut',
+          }, .34)
           .fromTo(rings, {
             autoAlpha: 0,
             scale: .72,
@@ -817,26 +826,26 @@ export default function NarrativeEnergy() {
             stagger: .025,
             ease: 'power2.out',
             immediateRender: false,
-          }, .18)
+          }, .20)
           .to(rings, {
             autoAlpha: 0,
             scale: 1.72,
-            duration: .34,
+            duration: .36,
             ease: 'power2.in',
-          }, .42)
+          }, .52)
           .fromTo(mobileBackdrop, {
             opacity: 0,
           }, {
             opacity: 1,
-            duration: .28,
+            duration: .34,
             ease: 'sine.inOut',
             immediateRender: true,
-          }, .76)
+          }, 1)
           .to(core, {
             autoAlpha: 0,
-            duration: .14,
-            ease: 'sine.out',
-          }, .90);
+            duration: .34,
+            ease: 'sine.inOut',
+          }, 1);
       } else {
         consequenceTimeline.fromTo(
           core,
