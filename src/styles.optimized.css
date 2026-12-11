@@ -3202,6 +3202,7 @@ p strong {
     --last-slide-mobile-height: 74%;
     --last-slide-mobile-max-width: 80%;
     --last-slide-mobile-max-height: 80%;
+    --last-slide-top-offset: 16%;
   }
 
   .usecases-scene.is-last .usecase-composite {
@@ -3209,6 +3210,10 @@ p strong {
     height: var(--last-slide-mobile-height) !important;
     max-width: var(--last-slide-mobile-max-width);
     max-height: var(--last-slide-mobile-max-height);
+  }
+
+  .usecases-scene.is-last .usecase-composite-panel.side-left .usecase-composite {
+    transform: translateY(var(--last-slide-top-offset));
   }
 }
 
