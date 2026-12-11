@@ -2231,6 +2231,11 @@ p strong {
   display: inline-flex;
 }
 
+/* Collegamento conservato nel markup, icona temporaneamente nascosta. */
+.foot-linkedin {
+  display: none !important;
+}
+
 .foot-bot {
   margin-top: 28px;
   padding-top: 16px;
