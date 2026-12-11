@@ -3168,11 +3168,11 @@ p strong {
 
 @media (max-width: 720px) {
   .usecases-scene.is-first {
-    --first-slide-mobile-width: 94%;
-    --first-slide-mobile-height: 94%;
+    --first-slide-mobile-width: 96%;
+    --first-slide-mobile-height: 96%;
     --first-slide-mobile-max-width: 100%;
     --first-slide-mobile-max-height: 100%;
-    --first-slide-mobile-scale: 1.20;
+    --first-slide-mobile-scale: 1.24;
     --first-slide-top-offset: 12%;
   }
 
@@ -3198,10 +3198,10 @@ p strong {
 /* CONTROLLI MANUALI IMMAGINI USE CASES — MOBILE, ULTIMA SLIDE */
 @media (max-width: 720px) {
   .usecases-scene.is-last {
-    --last-slide-mobile-width: 94%;
-    --last-slide-mobile-height: 92%;
-    --last-slide-mobile-max-width: 94%;
-    --last-slide-mobile-max-height: 92%;
+    --last-slide-mobile-width: 90%;
+    --last-slide-mobile-height: 88%;
+    --last-slide-mobile-max-width: 90%;
+    --last-slide-mobile-max-height: 88%;
   }
 
   .usecases-scene.is-last .usecase-composite {
