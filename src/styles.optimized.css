@@ -3146,9 +3146,9 @@ p strong {
   }
 
   .usecases-scene.is-last {
-    --last-slide-desktop-width: 92%;
-    --last-slide-desktop-height: 86%;
-    --last-slide-desktop-max-width: min(750px, 48vw);
+    --last-slide-desktop-width: 85%;
+    --last-slide-desktop-height: 80%;
+    --last-slide-desktop-max-width: min(720px, 42vw);
     --last-slide-desktop-offset-y: -14%;
   }
 
