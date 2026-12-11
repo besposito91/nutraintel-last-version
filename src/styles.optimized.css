@@ -3128,12 +3128,35 @@ p strong {
   content: none;
 }
 
+/* CONTROLLI MANUALI IMMAGINI USE CASES — DESKTOP
+   Modifica questi quattro valori nei blocchi is-first e is-last. */
 @media (min-width: 721px) {
+  .usecases-scene.is-first {
+    --first-slide-desktop-width: 85%;
+    --first-slide-desktop-height: 75%;
+    --first-slide-desktop-max-width: min(730px, 37vw);
+    --first-slide-desktop-offset-y: -23%;
+  }
+
   .usecases-scene.is-first .usecase-composite {
-    width: 85% !important;
-    height: 75% !important;
-    max-width: min(730px, 37vw);
-    transform: translateY(-23%);
+    width: var(--first-slide-desktop-width) !important;
+    height: var(--first-slide-desktop-height) !important;
+    max-width: var(--first-slide-desktop-max-width);
+    transform: translateY(var(--first-slide-desktop-offset-y));
+  }
+
+  .usecases-scene.is-last {
+    --last-slide-desktop-width: 92%;
+    --last-slide-desktop-height: 86%;
+    --last-slide-desktop-max-width: min(750px, 48vw);
+    --last-slide-desktop-offset-y: -14%;
+  }
+
+  .usecases-scene.is-last .usecase-composite {
+    width: var(--last-slide-desktop-width) !important;
+    height: var(--last-slide-desktop-height) !important;
+    max-width: var(--last-slide-desktop-max-width);
+    transform: translateY(var(--last-slide-desktop-offset-y));
   }
 }
 
@@ -3145,6 +3168,10 @@ p strong {
 
 @media (max-width: 720px) {
   .usecases-scene.is-first {
+    --first-slide-mobile-width: 94%;
+    --first-slide-mobile-height: 94%;
+    --first-slide-mobile-max-width: 100%;
+    --first-slide-mobile-max-height: 100%;
     --first-slide-mobile-scale: 1.20;
     --first-slide-top-offset: 12%;
   }
@@ -3154,10 +3181,10 @@ p strong {
   }
 
   .usecases-scene.is-first .usecase-composite {
-    width: 94% !important;
-    height: 94% !important;
-    max-width: 100%;
-    max-height: 100%;
+    width: var(--first-slide-mobile-width) !important;
+    height: var(--first-slide-mobile-height) !important;
+    max-width: var(--first-slide-mobile-max-width);
+    max-height: var(--first-slide-mobile-max-height);
     object-fit: contain !important;
     transform: scale(var(--first-slide-mobile-scale));
     transform-origin: center;
@@ -3168,23 +3195,20 @@ p strong {
   }
 }
 
-/* L'ultima slide ha composizioni più alte: entrambe restano leggermente più
-   piccole e distanti dal sottotitolo senza modificare le altre slide. */
-@media (min-width: 721px) {
-  .usecases-scene.is-last .usecase-composite {
-    width: 92% !important;
-    height: 86% !important;
-    max-width: min(750px, 48vw);
-    transform: translateY(-14%);
-  }
-}
-
+/* CONTROLLI MANUALI IMMAGINI USE CASES — MOBILE, ULTIMA SLIDE */
 @media (max-width: 720px) {
+  .usecases-scene.is-last {
+    --last-slide-mobile-width: 94%;
+    --last-slide-mobile-height: 92%;
+    --last-slide-mobile-max-width: 94%;
+    --last-slide-mobile-max-height: 92%;
+  }
+
   .usecases-scene.is-last .usecase-composite {
-    width: 94% !important;
-    height: 92% !important;
-    max-width: 94%;
-    max-height: 92%;
+    width: var(--last-slide-mobile-width) !important;
+    height: var(--last-slide-mobile-height) !important;
+    max-width: var(--last-slide-mobile-max-width);
+    max-height: var(--last-slide-mobile-max-height);
   }
 }
 
@@ -3296,10 +3320,6 @@ p strong {
   font-weight: 720;
   line-height: 1.12;
   letter-spacing: -.025em;
-}
-
-.ecosystem-copy-item h3 span {
-  color: var(--green);
 }
 
 .ecosystem-copy-item p {

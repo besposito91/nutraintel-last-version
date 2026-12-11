@@ -9,7 +9,7 @@ export default function SeeDeeper() {
   const ref = useRef(null);
   const [step, setStep] = useState(0);
   const { t } = useLanguage();
-  const stages = t('ecosystem.stages').map((item, index) => ({ ...item, n: `0${index + 1}` }));
+  const stages = t('ecosystem.stages');
   const nodes = [
     { key: 'scale', stageIndex: 0, label: stages[0].title, src: './images/ecosystem/scale.webp', width: 1000, height: 667 },
     { key: 'portal', stageIndex: 2, label: stages[2].title, src: './images/ecosystem/portal.webp', width: 1600, height: 1600 },
@@ -101,9 +101,9 @@ export default function SeeDeeper() {
         <div className="mesh mesh-soft" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="grain" aria-hidden="true" />
         <div className="ecosystem-copy-grid">
-          {stages.map((item, index) => (
-            <article className="ecosystem-copy-item" key={item.n}>
-              <h3><span>{index + 1}.</span> {item.title}</h3>
+          {stages.map((item) => (
+            <article className="ecosystem-copy-item" key={item.title}>
+              <h3>{item.title}</h3>
               <p>{item.text}</p>
             </article>
           ))}
@@ -151,7 +151,7 @@ export default function SeeDeeper() {
             </svg>
           </button>
         </nav>
-        <div className="solution-progress" aria-hidden="true">{stages.map((item, index) => <i key={item.n} className={index === step ? 'on' : ''} />)}</div>
+        <div className="solution-progress" aria-hidden="true">{stages.map((item, index) => <i key={item.title} className={index === step ? 'on' : ''} />)}</div>
       </div>
     </section>
   );
