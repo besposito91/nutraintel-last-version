@@ -3168,11 +3168,11 @@ p strong {
 
 @media (max-width: 720px) {
   .usecases-scene.is-first {
-    --first-slide-mobile-width: 96%;
-    --first-slide-mobile-height: 96%;
+    --first-slide-mobile-width: 100%;
+    --first-slide-mobile-height: 100%;
     --first-slide-mobile-max-width: 100%;
     --first-slide-mobile-max-height: 100%;
-    --first-slide-mobile-scale: 1.23;
+    --first-slide-mobile-scale: 1.32;
     --first-slide-top-offset: 12%;
   }
 
