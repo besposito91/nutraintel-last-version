@@ -3168,11 +3168,11 @@ p strong {
 
 @media (max-width: 720px) {
   .usecases-scene.is-first {
-    --first-slide-mobile-width: 94%;
-    --first-slide-mobile-height: 94%;
+    --first-slide-mobile-width: 96%;
+    --first-slide-mobile-height: 96%;
     --first-slide-mobile-max-width: 100%;
     --first-slide-mobile-max-height: 100%;
-    --first-slide-mobile-scale: 1.20;
+    --first-slide-mobile-scale: 1.23;
     --first-slide-top-offset: 12%;
   }
 
@@ -3198,11 +3198,12 @@ p strong {
 /* CONTROLLI MANUALI IMMAGINI USE CASES — MOBILE, ULTIMA SLIDE */
 @media (max-width: 720px) {
   .usecases-scene.is-last {
-    --last-slide-mobile-width: 78%;
-    --last-slide-mobile-height: 74%;
-    --last-slide-mobile-max-width: 80%;
-    --last-slide-mobile-max-height: 80%;
-    --last-slide-top-offset: 16%;
+    --last-slide-mobile-width: 82%;
+    --last-slide-mobile-height: 78%;
+    --last-slide-mobile-max-width: 84%;
+    --last-slide-mobile-max-height: 84%;
+    --last-slide-top-offset: 20%;
+    --last-slide-bottom-offset: 12%;
   }
 
   .usecases-scene.is-last .usecase-composite {
@@ -3214,6 +3215,10 @@ p strong {
 
   .usecases-scene.is-last .usecase-composite-panel.side-left .usecase-composite {
     transform: translateY(var(--last-slide-top-offset));
+  }
+
+  .usecases-scene.is-last .usecase-composite-panel.side-right .usecase-composite {
+    transform: translateY(var(--last-slide-bottom-offset));
   }
 }
 
