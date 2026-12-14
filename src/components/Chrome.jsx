@@ -69,8 +69,8 @@ export function Footer() {
       <div className="foot-bot">
         <span>{t('footer.copyright')}</span>
         <nav className="foot-legal" aria-label="Informative legali">
-          <a href="/privacy-policy/">Privacy Policy</a>
-          <a href="/privacy-policy/#cookie">Cookie Policy</a>
+          <a href="https://www.iubenda.com/privacy-policy/74940462">Privacy Policy</a>
+          <a href="https://www.iubenda.com/privacy-policy/74940462/cookie-policy">Cookie Policy</a>
         </nav>
       </div>
     </footer>
