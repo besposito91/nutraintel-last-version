@@ -36,7 +36,7 @@ La build viene generata in `dist/`. In produzione il foglio di stile viene incor
 
 - Il video usa il file locale indicato in `src/config.js`; può essere sostituito tramite `VITE_VIDEO_URL`.
 - Il modulo GoHighLevel è integrato in `src/components/Prelaunch.jsx`. Su mobile viene caricato in prossimità della sezione per ridurre il lavoro iniziale.
-- Lo script Iubenda è configurato in `index.html` e viene ritardato su mobile fino al completamento del primo caricamento.
+- Lo script Iubenda è configurato direttamente all'inizio dell'`head` in `index.html`, così il banner e l'eventuale blocco preventivo sono attivi prima dei servizi esterni.
 
 ## Contenuti
 
