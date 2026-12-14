@@ -43,7 +43,10 @@ export function Footer() {
           <a className="nav-logo" href="#top" aria-label={t('nav.home')} onClick={goToTop}>
             <img src="./images/brand/nutraintel-logo-white.svg" alt="NutraIntel" />
           </a>
-          <span className="foot-powered">Powered by <a href="https://digiticompany.it/" target="_blank" rel="noreferrer"><strong>DiGiTi Company srl</strong></a></span>
+          <div className="foot-company-meta">
+            <span className="foot-powered">Powered by <a href="https://digiticompany.it/" target="_blank" rel="noreferrer"><strong>DiGiTi Company srl</strong></a></span>
+            <span className="foot-company-details">Via Vicinale S. Aniello 59 – 80126 NAPOLI – P.IVA 10083231216 – N.REA:NA-1079333</span>
+          </div>
         </div>
         <nav className="foot-big" aria-label="Footer">
           <a href="#problema">{t('nav.challenge')}</a><a href="#monitoraggio">{t('nav.solution')}</a><a href="#use-case">{t('nav.usecases')}</a><a href="#video">{t('nav.video')}</a><a href="#faq">{t('nav.faq')}</a>

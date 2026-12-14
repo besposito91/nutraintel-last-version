@@ -204,7 +204,7 @@
 .pform{color:var(--ink);background:rgba(255,255,255,.92)}
 
 .foot .nav-logo,.foot-big,.foot-actions,.foot-bot{color:#f4fbfc}.foot .nav-logo span{color:#72ecd0}.foot-bot{border-top-color:rgba(255,255,255,.24);color:rgba(240,249,251,.76)}
-.foot-brand{display:grid;justify-items:start;gap:10px}.foot-powered{font-size:9px;text-align:left;text-transform:uppercase;letter-spacing:.08em;color:rgba(240,249,251,.72)}.foot-powered strong{font-weight:700;color:#fff}
+.foot-brand{display:grid;justify-items:start;gap:10px}.foot-company-meta{display:grid;justify-items:start;gap:4px}.foot-powered{font-size:9px;text-align:left;text-transform:uppercase;letter-spacing:.08em;color:rgba(240,249,251,.72)}.foot-powered strong{font-weight:700;color:#fff}.foot-company-details{max-width:320px;font-size:8px;line-height:1.45;letter-spacing:.02em;color:rgba(240,249,251,.72)}
 
 
 .problem-card-image {
@@ -279,6 +279,7 @@
 
 @media(max-width:720px){
   .foot-brand{gap:8px}
+  .foot-company-details{max-width:250px;font-size:7.5px;line-height:1.4}
 }
 
 /* Riduzione leggera delle immagini sui monitor grandi */
